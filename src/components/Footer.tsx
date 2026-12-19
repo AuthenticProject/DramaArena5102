@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       id="closing"
-      className="relative bg-[#053765] text-[#EDE8E2] pt-20 pb-12 px-4 sm:px-6 lg:px-12 overflow-hidden"
+      className="relative bg-[#053765] text-[#EDE8E2] pt-20 pb-24 sm:pb-12 px-4 sm:px-6 lg:px-12 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -131,13 +131,13 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="font-alverata text-xs text-[#EDE8E2]/85 mt-0.5">
               {ARCHIVE_META.secretariat.secondaryContactPerson} · {ARCHIVE_META.secretariat.secondaryPhone}
             </p>
-            <p className="font-alverata text-xs text-[#B58A3C] mt-1">
+            <p className="font-alverata text-xs text-[#F3E3C2] mt-1">
               {ARCHIVE_META.secretariat.email}
             </p>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-[#EDE8E2]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-cormorant-sc tracking-[0.2em] uppercase text-[#EDE8E2]/55">
+        <div className="pt-6 border-t border-[#EDE8E2]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-cormorant-sc tracking-[0.2em] uppercase text-[#EDE8E2]/80">
           <span>© Drama Arena 5102 · The Archive of Struggle</span>
           <span>KMI Pondok Modern Darussalam Gontor</span>
         </div>

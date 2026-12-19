@@ -49,10 +49,10 @@ export const SponsorshipSection: React.FC<SponsorshipSectionProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-current/15">
-                    <span className="font-cormorant-sc text-xs tracking-[0.22em] uppercase font-bold text-[#B58A3C]">
+                    <span className={`font-cormorant-sc text-xs tracking-[0.22em] uppercase font-bold ${tier.popular ? 'text-[#F3E3C2]' : 'text-[#8C6828]'}`}>
                       {tier.tier}
                     </span>
-                    <span className="font-cormorant-sc text-xs font-bold px-2 py-0.5 rounded bg-[#B58A3C]/20 text-[#B58A3C]">
+                    <span className={`font-cormorant-sc text-xs font-bold px-2 py-0.5 rounded ${tier.popular ? 'bg-[#B58A3C]/25 text-[#F3E3C2]' : 'bg-[#053765]/10 text-[#053765]'}`}>
                       {tier.pct}
                     </span>
                   </div>
@@ -73,7 +73,7 @@ export const SponsorshipSection: React.FC<SponsorshipSectionProps> = ({
                           tier.popular ? 'text-[#EDE8E2]/85' : 'text-[#053765]/80'
                         }`}
                       >
-                        <Check className="w-3.5 h-3.5 text-[#B58A3C] flex-shrink-0 mt-0.5" />
+                        <Check className={`w-3.5 h-3.5 flex-shrink-0 mt-0.5 ${tier.popular ? 'text-[#F3E3C2]' : 'text-[#8C6828]'}`} />
                         <span>{perk}</span>
                       </li>
                     ))}
@@ -110,7 +110,7 @@ export const SponsorshipSection: React.FC<SponsorshipSectionProps> = ({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-alverata text-sm text-[#053765]/85">
                   <div>
-                    <div className="font-cormorant-sc text-[11px] tracking-wider uppercase text-[#B58A3C] font-bold">
+                    <div className="font-cormorant-sc text-[11px] tracking-wider uppercase text-[#8C6828] font-bold">
                       Narahubung Panitia
                     </div>
                     <div className="font-semibold mt-0.5">{ARCHIVE_META.secretariat.contactPerson}</div>
@@ -119,7 +119,7 @@ export const SponsorshipSection: React.FC<SponsorshipSectionProps> = ({
                     <div>{ARCHIVE_META.secretariat.secondaryPhone}</div>
                   </div>
                   <div>
-                    <div className="font-cormorant-sc text-[11px] tracking-wider uppercase text-[#B58A3C] font-bold">
+                    <div className="font-cormorant-sc text-[11px] tracking-wider uppercase text-[#8C6828] font-bold">
                       Pos-el Resmi
                     </div>
                     <div className="mt-0.5 break-all">{ARCHIVE_META.secretariat.email}</div>

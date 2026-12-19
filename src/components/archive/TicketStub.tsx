@@ -33,7 +33,7 @@ export const TicketStub: React.FC<TicketStubProps> = ({
           <span className="font-cormorant-sc text-[11px] tracking-[0.24em] font-bold text-[#026f7a] uppercase">
             MOTTO RESMI · {number}
           </span>
-          <span className="font-cormorant-sc text-[10px] tracking-[0.2em] font-bold text-[#B58A3C] uppercase">
+          <span className="font-cormorant-sc text-[10px] tracking-[0.2em] font-bold text-[#8C6828] uppercase">
             Est. 2027
           </span>
         </div>
@@ -65,7 +65,7 @@ export const TicketStub: React.FC<TicketStubProps> = ({
               />
             ))}
           </div>
-          <span className="font-cormorant-sc text-[9px] tracking-[0.2em] text-[#B58A3C] font-bold mt-1">
+          <span className="font-cormorant-sc text-[9px] tracking-[0.2em] text-[#8C6828] font-bold mt-1">
             {code}
           </span>
         </div>

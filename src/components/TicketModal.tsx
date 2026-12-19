@@ -81,7 +81,7 @@ export const TicketModal: React.FC<TicketModalProps> = ({ isOpen, onClose }) => 
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold text-[#B58A3C]">
+                  <span className={`font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold ${tier.popular ? 'text-[#F3E3C2]' : 'text-[#8C6828]'}`}>
                     {tier.tier}
                   </span>
                   <span className="font-cormorant-sc text-xs font-bold">{tier.pct}</span>
@@ -90,7 +90,7 @@ export const TicketModal: React.FC<TicketModalProps> = ({ isOpen, onClose }) => 
                 <ul className="space-y-1.5 mb-4">
                   {(tier.perks ?? []).map((p) => (
                     <li key={p} className="flex items-start gap-2 font-alverata text-xs opacity-90">
-                      <Check className="w-3.5 h-3.5 text-[#B58A3C] flex-shrink-0 mt-0.5" />
+                      <Check className={`w-3.5 h-3.5 flex-shrink-0 mt-0.5 ${tier.popular ? 'text-[#F3E3C2]' : 'text-[#8C6828]'}`} />
                       <span>{p}</span>
                     </li>
                   ))}

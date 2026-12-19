@@ -99,7 +99,7 @@ export const OpeningArchive: React.FC<OpeningArchiveProps> = ({ onEnter }) => {
             </div>
 
             {/* Title */}
-            <p className="font-cormorant-sc text-xs tracking-[0.3em] uppercase text-[#B58A3C] font-bold mb-2">
+            <p className="font-cormorant-sc text-xs tracking-[0.3em] uppercase text-[#8C6828] font-bold mb-2">
               THE ARCHIVE OF STRUGGLE
             </p>
             <h1 className="font-mileast text-4xl sm:text-5xl font-bold text-[#053765] leading-tight">
@@ -126,7 +126,7 @@ export const OpeningArchive: React.FC<OpeningArchiveProps> = ({ onEnter }) => {
               <button
                 type="button"
                 onClick={handleOpenArchive}
-                className="font-cormorant-sc text-[11px] tracking-[0.2em] uppercase text-[#053765]/55 hover:text-[#053765] transition-colors cursor-pointer py-1"
+                className="font-cormorant-sc text-[11px] tracking-[0.2em] uppercase text-[#053765]/80 hover:text-[#053765] transition-colors cursor-pointer py-1"
               >
                 Lewati Pembuka →
               </button>

@@ -34,7 +34,7 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenSh
           {PERFORMANCE_PILLARS.map((pillar, idx) => (
             <FadeIn key={pillar.number} delay={idx * 0.06}>
               <ArchivalCard folioNumber={pillar.number} className="h-full p-6">
-                <span className="font-cormorant-sc text-[10px] tracking-[0.24em] uppercase text-[#B58A3C] font-bold">
+                <span className="font-cormorant-sc text-[10px] tracking-[0.24em] uppercase text-[#8C6828] font-bold">
                   UNSUR {pillar.number}
                 </span>
                 <h3 className="font-mileast text-2xl font-bold text-[#053765] mt-1">
@@ -73,7 +73,7 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenSh
                     <span className="font-cormorant-sc text-xs tracking-[0.22em] uppercase text-[#026f7a] font-bold">
                       {show.category}
                     </span>
-                    <span className="font-cormorant-sc text-xs tracking-[0.2em] uppercase text-[#B58A3C] font-bold">
+                    <span className="font-cormorant-sc text-xs tracking-[0.2em] uppercase text-[#8C6828] font-bold">
                       BABAK {show.number}
                     </span>
                   </div>
@@ -94,7 +94,7 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenSh
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3.5 border-t border-dashed border-[#053765]/20 flex items-center justify-between font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold text-[#B58A3C]">
+                <div className="mt-6 pt-3.5 border-t border-dashed border-[#053765]/20 flex items-center justify-between font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold text-[#8C6828]">
                   <span>DOKUMENTASI &amp; RINCIAN</span>
                   <span>Lihat Detail →</span>
                 </div>

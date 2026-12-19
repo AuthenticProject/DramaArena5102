@@ -81,8 +81,8 @@ export const GalleryArchiveSection: React.FC = () => {
                 }}
                 className={`relative px-4 py-2 rounded-lg font-cormorant-sc text-xs tracking-[0.18em] uppercase font-bold border transition-colors cursor-pointer overflow-hidden ${
                   active
-                    ? 'text-[#EDE8E2] border-[#B58A3C]'
-                    : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/15 hover:border-[#B58A3C]'
+                    ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                    : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/20 hover:border-[#B58A3C]'
                 }`}
               >
                 {active && (

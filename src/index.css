@@ -58,7 +58,7 @@ html, body {
 }
 
 .gold-text {
-  background: linear-gradient(120deg, #8C6828 0%, #B58A3C 28%, #F3E0A8 50%, #B58A3C 72%, #8C6828 100%);
+  background: linear-gradient(120deg, #C89E4C 0%, #F3DFAA 32%, #FFF1C9 50%, #D9B15F 72%, #B58A3C 100%);
   background-size: 220% 220%;
   animation: gold-shimmer 7s ease-in-out infinite;
   -webkit-background-clip: text;

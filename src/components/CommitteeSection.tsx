@@ -63,8 +63,8 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
             onClick={() => setActiveTab('panitia')}
             className={`relative inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold border transition-colors cursor-pointer overflow-hidden ${
               activeTab === 'panitia'
-                ? 'text-[#EDE8E2] border-[#B58A3C]'
-                : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/20 hover:border-[#B58A3C]'
+                ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/25 hover:border-[#B58A3C]'
             }`}
           >
             {activeTab === 'panitia' && (
@@ -83,8 +83,8 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
             onClick={() => setActiveTab('anggaran')}
             className={`relative inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold border transition-colors cursor-pointer overflow-hidden ${
               activeTab === 'anggaran'
-                ? 'text-[#EDE8E2] border-[#B58A3C]'
-                : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/20 hover:border-[#B58A3C]'
+                ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/25 hover:border-[#B58A3C]'
             }`}
           >
             {activeTab === 'anggaran' && (
@@ -188,7 +188,7 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
                         </ul>
                       </div>
 
-                      <div className="mt-5 pt-3 border-t border-dashed border-[#053765]/15 flex items-center justify-between text-[10px] font-cormorant-sc tracking-[0.2em] uppercase text-[#B58A3C] font-bold">
+                      <div className="mt-5 pt-3 border-t border-dashed border-[#053765]/20 flex items-center justify-between text-[10px] font-cormorant-sc tracking-[0.2em] uppercase text-[#8C6828] font-bold">
                         <span>BAGIAN KEPANITIAAN</span>
                         <span>Buka Dossier →</span>
                       </div>

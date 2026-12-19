@@ -37,7 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#EDE8E2]/92 backdrop-blur-md border-b border-[#053765]/12 transition-colors">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#EDE8E2]/96 backdrop-blur-md border-b border-[#053765]/15 transition-colors shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
         {/* Brand Identity (Unmodified Original Logo) */}
         <button
@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
           />
           <div className="flex flex-col">
             <span className="font-mileast text-lg sm:text-xl font-bold leading-none text-[#053765]">
-              Drama Arena <span className="text-[#B58A3C]">5102</span>
+              Drama Arena <span className="text-[#8C6828]">5102</span>
             </span>
             <span className="font-cormorant-sc text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#026f7a] font-bold mt-0.5">
               The Archive of Struggle
@@ -69,8 +69,8 @@ export const Header: React.FC<HeaderProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`relative px-3 py-2 font-cormorant-sc text-xs tracking-[0.16em] uppercase font-bold transition-colors cursor-pointer ${
-                  isActive ? 'text-[#053765]' : 'text-[#053765]/65 hover:text-[#053765]'
+                className={`relative px-3 py-2 font-cormorant-sc text-xs tracking-[0.16em] uppercase font-bold transition-colors cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B58A3C] ${
+                  isActive ? 'text-[#053765]' : 'text-[#053765]/80 hover:text-[#053765]'
                 }`}
               >
                 {item.label}

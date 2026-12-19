@@ -68,7 +68,7 @@ export const PhilosophySection: React.FC = () => {
               <span className="font-cormorant-sc text-xs tracking-[0.22em] uppercase font-bold text-[#026f7a]">
                 IDE POKOK &amp; MAHFUDZOT RESMI
               </span>
-              <span className="font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold text-[#B58A3C]">
+              <span className="font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold text-[#8C6828]">
                 TEMA: {ARCHIVE_META.themeWord}
               </span>
             </div>
@@ -90,7 +90,7 @@ export const PhilosophySection: React.FC = () => {
 
                 {/* Falsafah Jer Basuki Mawa Beya */}
                 <div className="p-4 rounded-lg bg-[#EDE8E2] border border-[#B58A3C]/40">
-                  <div className="font-cormorant-sc text-[11px] tracking-[0.22em] uppercase text-[#B58A3C] font-bold">
+                  <div className="font-cormorant-sc text-[11px] tracking-[0.22em] uppercase text-[#8C6828] font-bold">
                     FALSAFAH PERJUANGAN
                   </div>
                   <div className="font-mileast text-xl sm:text-2xl font-bold text-[#053765] mt-1">
@@ -224,7 +224,7 @@ export const PhilosophySection: React.FC = () => {
                           <img src={swatch.seal} alt={swatch.name} className="w-8 h-8 object-contain" />
                         </div>
                         <div className="font-mileast text-sm font-bold text-[#053765]">{swatch.name}</div>
-                        <div className="font-cormorant-sc text-[11px] tracking-wider text-[#B58A3C] font-bold inline-flex items-center gap-1">
+                        <div className="font-cormorant-sc text-[11px] tracking-wider text-[#8C6828] font-bold inline-flex items-center gap-1">
                           {isCopied ? (
                             <>
                               <Check className="w-3 h-3 text-[#026f7a]" />

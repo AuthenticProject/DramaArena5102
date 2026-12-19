@@ -91,34 +91,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={sectionRef}
       id="hero"
-      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 bg-[#EDE8E2] text-[#053765] overflow-hidden"
+      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 bg-[#042347] text-[#EDE8E2] overflow-hidden min-h-[100svh] flex items-center"
     >
-      {/* Parallax Architectural Grid */}
-      <motion.div
+      {/* Full-bleed Halftone Pondok Background with subtle parallax */}
+      <motion.img
+        src={importImage('015.Latar_Halftone_Pondok.jpeg')}
+        alt=""
         aria-hidden="true"
         style={{ y: gridParallaxY }}
-        className="absolute inset-0 editorial-grid-lines pointer-events-none"
+        className="pointer-events-none select-none absolute -top-12 inset-x-0 w-full h-[118%] object-cover object-bottom opacity-85"
       />
-      {/* Subtle Paper Grain */}
-      <div className="absolute inset-0 archive-paper-grain pointer-events-none" />
+      {/* High-contrast Navy Gradient Scrim (keeps halftone visible while ensuring WCAG AAA text contrast) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(4, 28, 56, 0.88) 0%, rgba(5, 55, 101, 0.68) 46%, rgba(3, 24, 48, 0.82) 100%)',
+        }}
+      />
       {/* Soft Ambient Golden Halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full bg-[#B58A3C]/12 blur-[110px]"
+        className="pointer-events-none absolute -top-24 -right-24 w-[420px] sm:w-[520px] h-[420px] sm:h-[520px] rounded-full bg-[#B58A3C]/16 blur-[110px]"
       />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto w-full relative z-10">
         {/* Top Archival Metadata Strip */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 sm:mb-14 border-b border-[#053765]/15"
+          className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 mb-8 sm:mb-14 border-b border-[#EDE8E2]/20"
         >
-          <ArchiveLabel folio="ARSIP 01" text={ARCHIVE_META.subtitle} tone="navy" />
-          <div className="flex items-center gap-3 font-cormorant-sc text-xs tracking-[0.22em] uppercase text-[#026f7a] font-bold">
+          <ArchiveLabel folio="ARSIP 01" text={ARCHIVE_META.subtitle} tone="gold" />
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-cormorant-sc text-xs tracking-[0.2em] uppercase text-[#F3E3C2] font-bold">
             <span>{ARCHIVE_META.academicYear}</span>
-            <span className="text-[#B58A3C]">✦</span>
+            <span className="text-[#E5C989]">✦</span>
             <span>{ARCHIVE_META.estLabel}</span>
           </div>
         </motion.div>
@@ -133,22 +142,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             style={{ y: textParallaxY }}
             className="lg:col-span-7 text-left"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded bg-[#026f7a]/10 border border-[#026f7a]/30 text-[#026f7a] font-cormorant-sc text-xs tracking-[0.24em] uppercase font-bold mb-5">
+            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded bg-[#026f7a]/35 border border-[#8CE0E6]/45 text-[#E8F8FA] font-cormorant-sc text-[11px] sm:text-xs tracking-[0.22em] uppercase font-bold mb-5 backdrop-blur-sm">
               <span>THE ARCHIVE OF STRUGGLE</span>
-              <span className="text-[#B58A3C]">·</span>
+              <span className="text-[#F3E3C2]">·</span>
               <span>TEMA {ARCHIVE_META.themeWord}</span>
             </div>
 
-            <h1 className="font-mileast text-5xl sm:text-7xl xl:text-[84px] font-bold text-[#053765] leading-[0.95] tracking-tight">
+            <h1 className="font-mileast text-5xl sm:text-7xl xl:text-[84px] font-bold text-[#FAF8F5] leading-[0.95] tracking-tight drop-shadow-[0_4px_20px_rgba(2,24,46,0.55)]">
               Drama Arena{' '}
               <span className="block sm:inline gold-text italic">5102</span>
             </h1>
 
-            <p className="mt-5 font-mileast italic text-2xl sm:text-3xl text-[#026f7a] leading-snug max-w-2xl">
+            <p className="mt-5 font-mileast italic text-2xl sm:text-3xl text-[#F3E3C2] leading-snug max-w-2xl drop-shadow-[0_2px_12px_rgba(2,24,46,0.5)]">
               “{ARCHIVE_META.idePokok}”
             </p>
 
-            <p className="mt-5 font-alverata text-base sm:text-lg text-[#053765]/80 leading-relaxed max-w-xl">
+            <p className="mt-5 font-alverata text-sm sm:text-lg text-[#EDE8E2]/92 leading-relaxed max-w-xl">
               {ARCHIVE_META.institution}. Sebuah catatan arsip sejarah tentang kesadaran, pengorbanan, keutuhan ukhuwah, dan persembahan seni bermutu tinggi.
             </p>
 
@@ -157,43 +166,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('philosophy')}
-                className="group inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-lg bg-[#053765] text-[#EDE8E2] border border-[#B58A3C] font-cormorant-sc text-xs sm:text-sm tracking-[0.2em] uppercase font-bold hover:bg-[#026f7a] transition-colors cursor-pointer shadow-md"
+                className="group inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-lg bg-[#B58A3C] text-[#052342] border border-[#F3E3C2]/70 font-cormorant-sc text-xs sm:text-sm tracking-[0.2em] uppercase font-bold hover:bg-[#E5C989] transition-colors cursor-pointer shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E3C2]"
               >
-                <BookOpen className="w-4 h-4 text-[#B58A3C]" />
+                <BookOpen className="w-4 h-4 text-[#052342]" />
                 <span>Telusuri Arsip Falsafah</span>
-                <ArrowRight className="w-4 h-4 text-[#B58A3C] transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-[#052342] transition-transform group-hover:translate-x-1" />
               </button>
 
               <button
                 type="button"
                 onClick={onOpenSponsorshipModal}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#FAF8F5] text-[#053765] border border-[#053765]/30 hover:border-[#B58A3C] font-cormorant-sc text-xs sm:text-sm tracking-[0.2em] uppercase font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#EDE8E2]/12 text-[#FAF8F5] border border-[#EDE8E2]/45 hover:bg-[#EDE8E2]/22 hover:border-[#F3E3C2] backdrop-blur-sm font-cormorant-sc text-xs sm:text-sm tracking-[0.2em] uppercase font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E3C2]"
               >
-                <span>Kemitraan & Apresiasi</span>
+                <span>Kemitraan &amp; Apresiasi</span>
               </button>
             </div>
 
             {/* Proposal Figures Row with animated CountUp */}
-            <div className="mt-10 pt-6 border-t border-[#053765]/15 grid grid-cols-3 gap-4 max-w-lg">
+            <div className="mt-10 pt-6 border-t border-[#EDE8E2]/25 grid grid-cols-3 gap-3 sm:gap-5 max-w-lg">
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#FAF8F5]">
                   <CountUpNumber target={450} />
                 </div>
-                <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
+                <div className="font-cormorant-sc text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#F3E3C2] font-bold mt-0.5">
                   Siswa Kelas 5 KMI
                 </div>
               </div>
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#FAF8F5]">
                   <CountUpNumber target={6000} suffix="+" />
                 </div>
-                <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
+                <div className="font-cormorant-sc text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#F3E3C2] font-bold mt-0.5">
                   Estimasi Penonton
                 </div>
               </div>
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">Est. 2027</div>
-                <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#FAF8F5]">Est. 2027</div>
+                <div className="font-cormorant-sc text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#F3E3C2] font-bold mt-0.5">
                   Tahun Perhelatan
                 </div>
               </div>
@@ -217,8 +226,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="cursor-pointer select-none"
               title="Arahkan kursor atau klik lambang resmi"
             >
-              <StampFrame postmarkText="KMI PMDG · 5102" stampBg="#EDE8E2" className="max-w-md mx-auto">
-                <div className="relative bg-gradient-to-br from-[#053765] via-[#042c52] to-[#021b33] rounded p-6 sm:p-8 text-[#EDE8E2] overflow-hidden min-h-[360px] flex flex-col items-center justify-center">
+              <StampFrame postmarkText="KMI PMDG · 5102" stampBg="#042347" className="max-w-md mx-auto">
+                <div className="relative bg-gradient-to-br from-[#053765] via-[#042c52] to-[#021b33] rounded p-5 sm:p-8 text-[#EDE8E2] overflow-hidden min-h-[320px] sm:min-h-[360px] flex flex-col items-center justify-center">
                   {/* Interactive Cursor Spotlight */}
                   <motion.div
                     aria-hidden="true"
@@ -313,8 +322,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </motion.div>
 
                   {/* Bottom Subtle Postmark & Seal */}
-                  <div className="relative z-10 w-full mt-5 pt-4 border-t border-[#EDE8E2]/15 flex items-center justify-between gap-2">
-                    <span className="font-cormorant-sc text-[10px] tracking-[0.22em] uppercase text-[#EDE8E2]/65 font-bold">
+                  <div className="relative z-10 w-full mt-5 pt-4 border-t border-[#EDE8E2]/20 flex items-center justify-between gap-2">
+                    <span className="font-cormorant-sc text-[10px] tracking-[0.22em] uppercase text-[#EDE8E2]/80 font-bold">
                       Interaktif · Gerakkan Kursor / Klik
                     </span>
                     <WaxSeal variant="gold" size="sm" />
