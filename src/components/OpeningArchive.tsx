@@ -76,7 +76,7 @@ export const OpeningArchive: React.FC<OpeningArchiveProps> = ({ onEnter }) => {
             {/* Postmark Header */}
             <div className="flex items-center justify-between text-[10px] font-cormorant-sc tracking-[0.25em] uppercase text-[#026f7a] font-bold pb-4 border-b border-[#053765]/15 mb-6">
               <span>ARSIP RESMI · NO. 5102</span>
-              <span>KMI PMDG · 1447–1448 H</span>
+              <span>KMI PMDG · 1448–1449 H</span>
             </div>
 
             {/* Official Logo & Wax Seal Focal Point */}

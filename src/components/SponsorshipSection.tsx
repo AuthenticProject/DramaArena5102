@@ -111,10 +111,12 @@ export const SponsorshipSection: React.FC<SponsorshipSectionProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-alverata text-sm text-[#053765]/85">
                   <div>
                     <div className="font-cormorant-sc text-[11px] tracking-wider uppercase text-[#B58A3C] font-bold">
-                      Penanggung Jawab
+                      Narahubung Panitia
                     </div>
                     <div className="font-semibold mt-0.5">{ARCHIVE_META.secretariat.contactPerson}</div>
                     <div>{ARCHIVE_META.secretariat.phone}</div>
+                    <div className="font-semibold mt-2">{ARCHIVE_META.secretariat.secondaryContactPerson}</div>
+                    <div>{ARCHIVE_META.secretariat.secondaryPhone}</div>
                   </div>
                   <div>
                     <div className="font-cormorant-sc text-[11px] tracking-wider uppercase text-[#B58A3C] font-bold">

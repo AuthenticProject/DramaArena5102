@@ -113,18 +113,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </button>
             </div>
 
-            {/* Verified Archival Facts Row (No unconfirmed dates or claims) */}
+            {/* Proposal Figures Row (from Draf Proposal DA 5102) */}
             <div className="mt-10 pt-6 border-t border-[#053765]/15 grid grid-cols-3 gap-4 max-w-lg">
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">5102</div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">{ARCHIVE_META.participantsCount}</div>
                 <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
-                  Identitas Angkatan
+                  Siswa Kelas 5 KMI
                 </div>
               </div>
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">SADAR</div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">{ARCHIVE_META.audienceEstimate}</div>
                 <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
-                  Tema Utama
+                  Estimasi Penonton
                 </div>
               </div>
               <div>

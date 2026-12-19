@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { FadeIn } from './FadeIn';
-import { COMMITTEE_DATA, BUDGET_ITEMS } from '../data/archiveData';
+import { COMMITTEE_DATA, BUDGET_ITEMS, ARCHIVE_META } from '../data/archiveData';
 import type { CommitteeGroup } from '../types';
 import { ArchiveLabel, ArchivalCard, HeritageDivider } from './archive';
 import { Search, Users, X, ShieldCheck } from 'lucide-react';
@@ -214,8 +214,21 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
                       </tr>
                     ))}
                   </tbody>
+                  <tfoot>
+                    <tr className="border-t-2 border-[#B58A3C]/70 bg-[#FAF8F5]/80 font-cormorant-sc">
+                      <td className="py-3.5 pr-4 font-bold text-[#026f7a]" colSpan={2}>
+                        Total Anggaran (Draf Proposal 5102)
+                      </td>
+                      <td className="py-3.5 text-right font-mileast text-lg font-bold text-[#053765] tabular-nums">
+                        {ARCHIVE_META.budgetTotal}
+                      </td>
+                    </tr>
+                  </tfoot>
                 </table>
               </div>
+              <p className="font-alverata text-xs text-[#053765]/65 mt-4">
+                Catatan: {ARCHIVE_META.proposalNote}
+              </p>
             </div>
           </FadeIn>
         )}

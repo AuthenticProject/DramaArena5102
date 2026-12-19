@@ -130,6 +130,9 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="font-alverata text-xs text-[#EDE8E2]/85 mt-2">
               {ARCHIVE_META.secretariat.contactPerson} · {ARCHIVE_META.secretariat.phone}
             </p>
+            <p className="font-alverata text-xs text-[#EDE8E2]/85 mt-0.5">
+              {ARCHIVE_META.secretariat.secondaryContactPerson} · {ARCHIVE_META.secretariat.secondaryPhone}
+            </p>
             <p className="font-alverata text-xs text-[#B58A3C] mt-1">
               {ARCHIVE_META.secretariat.email}
             </p>
