@@ -56,8 +56,8 @@ export const OpeningArchive: React.FC<OpeningArchiveProps> = ({ onEnter }) => {
 
         {/* Top & Bottom Subtle Arabesque Strip */}
         <div
-          className="absolute top-0 left-0 right-0 h-3 bg-repeat-x opacity-40 pointer-events-none"
-          style={{ backgroundImage: `url("${importImage('ornament-arabesque-strip.png')}")`, backgroundSize: 'auto 12px' }}
+          className="absolute top-0 left-0 right-0 h-2 opacity-65 pointer-events-none"
+          style={{ background: 'repeating-linear-gradient(90deg, #B58A3C 0 18px, transparent 18px 26px, #026f7a 26px 38px, transparent 38px 46px)' }}
         />
 
         {/* Archival Envelope Presentation */}
@@ -82,7 +82,7 @@ export const OpeningArchive: React.FC<OpeningArchiveProps> = ({ onEnter }) => {
             {/* Official Logo & Wax Seal Focal Point */}
             <div className="relative flex items-center justify-center gap-4 mb-6">
               <img
-                src={importImage('logo-da-biru.png')}
+                src={importImage('002.Logo_Biru.png')}
                 alt="Logo Resmi Drama Arena 5102"
                 className="h-20 sm:h-24 w-auto object-contain"
               />

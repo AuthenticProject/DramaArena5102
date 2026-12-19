@@ -4,7 +4,7 @@ import { importImage } from '../utils/assetHelpers';
 import {
   ARCHIVE_META,
   PHILOSOPHY_PILLARS,
-  THREE_MOTOS,
+  OFFICIAL_MOTTO,
   OFFICIAL_PALETTE,
 } from '../data/archiveData';
 import {
@@ -121,24 +121,21 @@ export const PhilosophySection: React.FC = () => {
           ))}
         </div>
 
-        {/* Three Official Motos as Vintage Perforated Ticket Stubs */}
+        {/* Official Motto as Vintage Perforated Ticket Stub */}
         <FadeIn className="mb-20">
           <div className="text-center mb-8">
             <span className="font-cormorant-sc text-xs tracking-[0.26em] uppercase text-[#B58A3C] font-bold">
-              TIGA MOTO PERJUANGAN · PERFORATED TICKET STUBS
+              MOTTO RESMI · DRAMA ARENA 5102
             </span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {THREE_MOTOS.map((moto) => (
-              <TicketStub
-                key={moto.num}
-                number={moto.num}
-                title={moto.title}
-                description={moto.desc}
-                code={moto.code}
-                notchBg="#053765"
-              />
-            ))}
+          <div className="max-w-2xl mx-auto">
+            <TicketStub
+              number={OFFICIAL_MOTTO.num}
+              title={OFFICIAL_MOTTO.title}
+              description={OFFICIAL_MOTTO.desc}
+              code={OFFICIAL_MOTTO.code}
+              notchBg="#053765"
+            />
           </div>
         </FadeIn>
 
@@ -164,7 +161,7 @@ export const PhilosophySection: React.FC = () => {
               <div className="lg:col-span-5">
                 <div className="rounded-xl bg-[#053765] border border-[#B58A3C]/45 p-6 flex flex-col items-center text-center">
                   <img
-                    src={importImage('logo-da-putih.png')}
+                    src={importImage('003.Logo_DA_Putih.png')}
                     alt="Logo Resmi Drama Arena 5102"
                     className="h-28 w-auto object-contain mb-4"
                   />

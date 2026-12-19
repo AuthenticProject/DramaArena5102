@@ -11,10 +11,10 @@ const philosophyItems = [
 ];
 
 const colorPalette = [
-  { name: 'Navy Blue', hex: '#192E41', rgb: '25, 46, 65', cmyk: '62, 29, 0, 75', img: importImage('color-card-navy.png'), role: 'Warna Primer Kedalaman & Keteguhan' },
-  { name: 'Green Teal', hex: '#325956', rgb: '50, 89, 86', cmyk: '44, 0, 3, 65', img: importImage('color-card-teal.png'), role: 'Warna Sekunder Ketenangan & Spiritualitas' },
-  { name: 'Bone White', hex: '#EDE8E2', rgb: '237, 232, 226', cmyk: '0, 2, 5, 7', img: importImage('color-card-bone.png'), role: 'Warna Dasar Kanvas & Kemurnian Hati' },
-  { name: 'Golden Metal', hex: '#B58A3C', rgb: '181, 138, 60', cmyk: '0, 24, 67, 29', img: importImage('color-card-gold.png'), role: 'Aksen Emas Kemuliaan & Prestise Luhur' },
+  { name: 'Navy Blue', hex: '#192E41', rgb: '25, 46, 65', cmyk: '62, 29, 0, 75', img: importImage('Stempel_Lilin_DA_Biru.png'), role: 'Warna Primer Kedalaman & Keteguhan' },
+  { name: 'Green Teal', hex: '#325956', rgb: '50, 89, 86', cmyk: '44, 0, 3, 65', img: importImage('Stempel_Lilin_DA_Hijau.png'), role: 'Warna Sekunder Ketenangan & Spiritualitas' },
+  { name: 'Bone White', hex: '#EDE8E2', rgb: '237, 232, 226', cmyk: '0, 2, 5, 7', img: importImage('Stamp_Lilin.png'), role: 'Warna Dasar Kanvas & Kemurnian Hati' },
+  { name: 'Golden Metal', hex: '#B58A3C', rgb: '181, 138, 60', cmyk: '0, 24, 67, 29', img: importImage('Stempel_Lilin_DA_Emas.png'), role: 'Aksen Emas Kemuliaan & Prestise Luhur' },
 ];
 
 export const AboutSection: React.FC = () => {
@@ -51,7 +51,7 @@ export const AboutSection: React.FC = () => {
               <div className="da-logo-hero relative flex min-h-[430px] flex-col justify-between overflow-hidden p-7 sm:p-9">
                 <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[.18em] text-[#D4A853]"><span>Official emblem / 5102</span><span>01</span></div>
                 <div className="relative mx-auto flex h-64 w-full max-w-sm items-center justify-center">
-                  <img src={importImage('logo-da-putih.png')} alt="Logo Resmi Drama Arena 5102" className="da-logo-main-image h-full w-full object-contain drop-shadow-2xl" />
+                  <img src={importImage('003.Logo_DA_Putih.png')} alt="Logo Resmi Drama Arena 5102" className="da-logo-main-image h-full w-full object-contain drop-shadow-2xl" />
                 </div>
                 <div className="border-t border-[#D4A853]/25 pt-5">
                   <p className="font-cormorant-sc text-[9px] uppercase tracking-[.22em] text-[#D4A853]">Lambang Utama · Monogram DA</p>

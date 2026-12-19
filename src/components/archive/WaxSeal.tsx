@@ -11,10 +11,10 @@ interface WaxSealProps {
 }
 
 const SEAL_MAP: Record<WaxSealVariant, string> = {
-  gold: 'wax-seal-gold.png',
-  navy: 'wax-seal-navy.png',
-  teal: 'wax-seal-teal.png',
-  bone: 'wax-seal-bone.png',
+  gold: 'Stempel_Lilin_DA_Emas.png',
+  navy: 'Stempel_Lilin_DA_Biru.png',
+  teal: 'Stempel_Lilin_DA_Hijau.png',
+  bone: 'Stamp_Lilin.png',
 };
 
 const SIZE_MAP = {

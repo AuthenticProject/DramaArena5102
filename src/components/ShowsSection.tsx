@@ -136,7 +136,7 @@ export const ShowsSection: React.FC<ShowsSectionProps> = ({ onOpenTrailer }) => 
                 Latar panggung klasik berpadu seni ornamen Islam dan Nusantara — mencerminkan akar kebudayaan luhur bangsa serta peranan Gontor sebagai perekat persatuan umat.
               </p>
             </div>
-            <div className="da-stage-image" style={{ backgroundImage: `url("${importImage('building.png')}")` }} aria-hidden="true" />
+            <div className="da-stage-image" style={{ backgroundImage: `url("${importImage('015.Latar_Halftone_Pondok.jpeg')}")` }} aria-hidden="true" />
             <dl className="da-stage-specs">
               {[
                 ['12 × 26.84 m', 'Panggung Utama'],

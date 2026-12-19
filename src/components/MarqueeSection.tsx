@@ -3,14 +3,14 @@ import { importImage, importRef } from '../utils/assetHelpers';
 import { Camera, Sparkles } from 'lucide-react';
 
 const marqueeItems = [
-  { src: importImage('photo 1.png'), tag: 'Konsolidasi Santri', role: 'Dokumentasi' },
-  { src: importImage('photo 2.png'), tag: 'Koreografi Panggung', role: 'Artistik' },
-  { src: importImage('building.png'), tag: 'Kampus Pusat Darussalam', role: 'Lokasi' },
-  { src: importImage('workshirt.png'), tag: 'Workshirt Resmi DA 5102', role: 'Merchandise' },
-  { src: importRef('slide-04-moto.jpg'), tag: 'Tiga Moto & Visi', role: 'Arsip Slide 04' },
-  { src: importRef('slide-06-logo.jpg'), tag: 'Anatomi Lambang Resmi', role: 'Arsip Slide 06' },
-  { src: importRef('slide-10-color-palette.jpg'), tag: 'Palet Warna DA 5102', role: 'Arsip Slide 10' },
-  { src: importRef('slide-12-key-visual.jpg'), tag: 'Key Visual & Elemen Grafis', role: 'Arsip Slide 12' },
+  { src: importRef('12.Key_Visual.jpg'), tag: 'Key Visual I', role: 'Dokumentasi' },
+  { src: importRef('13.Key_Visual.jpg'), tag: 'Key Visual II', role: 'Artistik' },
+  { src: importImage('015.Latar_Halftone_Pondok.jpeg'), tag: 'Kampus Pusat Darussalam', role: 'Lokasi' },
+  { src: importImage('Workshirt_DA.png'), tag: 'Workshirt Resmi DA 5102', role: 'Merchandise' },
+  { src: importRef('04.Moto.jpg'), tag: 'Motto Resmi DA 5102', role: 'Arsip Slide 04' },
+  { src: importRef('06.Logo.jpg'), tag: 'Anatomi Lambang Resmi', role: 'Arsip Slide 06' },
+  { src: importRef('10.Color_Palette.jpg'), tag: 'Palet Warna DA 5102', role: 'Arsip Slide 10' },
+  { src: importRef('12.Key_Visual.jpg'), tag: 'Key Visual & Elemen Grafis', role: 'Arsip Slide 12' },
   { src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600&auto=format&fit=crop", tag: 'Lighting & Tata Cahaya', role: 'Panggung Akbar' },
   { src: "https://images.unsplash.com/photo-1547153760-18fc86324498?q=80&w=600&auto=format&fit=crop", tag: 'Koreografi Tari Kolosal', role: 'Persembahan' },
   { src: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600&auto=format&fit=crop", tag: 'Harmoni Orkestra Santri', role: 'Musik Akustik' },

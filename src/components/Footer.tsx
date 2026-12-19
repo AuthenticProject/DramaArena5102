@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({
       <div
         aria-hidden="true"
         className="absolute top-0 left-0 right-0 h-3 bg-repeat-x opacity-45 pointer-events-none"
-        style={{ backgroundImage: `url("${importImage('ornament-arabesque-strip.png')}")`, backgroundSize: 'auto 12px' }}
+        style={{ background: 'repeating-linear-gradient(90deg, #B58A3C 0 18px, transparent 18px 26px, #026f7a 26px 38px, transparent 38px 46px)' }}
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -77,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <div className="flex items-center gap-3 mb-3">
               <img
-                src={importImage('logo-da-putih.png')}
+                src={importImage('003.Logo_DA_Putih.png')}
                 alt="Logo Resmi Drama Arena 5102"
                 className="h-10 w-auto object-contain"
               />

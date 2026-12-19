@@ -153,7 +153,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 <div className="relative aspect-[4/3] rounded overflow-hidden bg-[#032342] border border-[#B58A3C]/35 flex items-center justify-center p-2">
                   <img
-                    src={importImage('key-visual-envelope.png')}
+                    src={importImage('Amplop.png')}
                     alt="Key Visual Amplop dan Segel Emas Drama Arena 5102"
                     className="w-full h-full object-contain"
                   />
@@ -164,7 +164,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <img
-                      src={importImage('logo-da-putih.png')}
+                      src={importImage('003.Logo_DA_Putih.png')}
                       alt="Logo Resmi Drama Arena 5102"
                       className="h-12 w-auto object-contain"
                     />
@@ -189,7 +189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div
         aria-hidden="true"
         className="absolute bottom-0 left-0 right-0 h-3 bg-repeat-x opacity-45 pointer-events-none"
-        style={{ backgroundImage: `url("${importImage('ornament-arabesque-strip.png')}")`, backgroundSize: 'auto 12px' }}
+        style={{ background: 'repeating-linear-gradient(90deg, #B58A3C 0 18px, transparent 18px 26px, #026f7a 26px 38px, transparent 38px 46px)' }}
       />
     </section>
   );

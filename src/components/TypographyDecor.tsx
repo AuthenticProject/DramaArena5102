@@ -14,14 +14,14 @@ interface TypographyDecorProps {
 }
 
 const variantToFileMap: Record<string, string> = {
-  main: 'typography-drama-arena-main.png',
-  stamps: 'typography-stamps.png',
-  '1': 'typography-drama-arena-main.png',
-  '2': 'typography 2.png',
-  '3': 'typography 3.png',
-  '4': 'typography 4.png',
-  '5': 'typography 5.png',
-  '6': 'typography 6.png',
+  main: '004.Typografi_Biru.png',
+  stamps: '004.Secondary_Typografi_DA.png',
+  '1': '004.Typografi_Biru.png',
+  '2': '004.Typografi_Putih.png',
+  '3': '005.Typografi_JerBasuki.png',
+  '4': '006.Typografi_DA_NonLogo.png',
+  '5': '007.Typografi_DA_Effect.png',
+  '6': '004.Secondary_Typografi_DA.png',
 };
 
 const sectionDefaultVariants: Record<string, TypographyVariant> = {
@@ -46,7 +46,7 @@ export const TypographyDecor: React.FC<TypographyDecorProps> = ({
   const chosenVariant: TypographyVariant =
     variant === 'auto' ? sectionDefaultVariants[sectionId] || 'main' : variant;
 
-  const fileName = variantToFileMap[chosenVariant] || 'typography-drama-arena-main.png';
+  const fileName = variantToFileMap[chosenVariant] || '004.Typografi_Biru.png';
   const imgUrl = importImage(fileName);
 
   if (mode === 'divider-banner') {

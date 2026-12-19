@@ -121,7 +121,7 @@ export const MediaShowcase: React.FC<MediaShowcaseProps> = ({ onBackToHome }) =>
                 <button type="button" onClick={() => setActiveTab('guideline')}>JELAJAHI PANDUAN <ArrowUpRight size={15} /></button>
               </div>
               <div className="da-media-feature-image">
-                <img src={importRef('slide-12-key-visual.jpg')} alt="Key visual identitas Drama Arena 5102" loading="lazy" decoding="async" />
+                <img src={importRef('12.Key_Visual.jpg')} alt="Key visual identitas Drama Arena 5102" loading="lazy" decoding="async" />
                 <span>PLATE 01 — KEY VISUAL</span>
               </div>
             </section>

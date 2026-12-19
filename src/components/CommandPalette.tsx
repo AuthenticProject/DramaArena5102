@@ -9,7 +9,7 @@ interface CommandPaletteProps {
 const destinations = [
   { id: 'hero', number: '00', title: 'Beranda & identitas', detail: 'Pembuka, lambang resmi, dan gambaran Drama Arena 5102', keywords: 'home hero logo identitas' },
   { id: 'ide-pokok', number: '01', title: 'Ide pokok & mahfudzot', detail: 'Gagasan utama dan landasan perjuangan', keywords: 'konsep ide pokok mahfudzot' },
-  { id: 'theme', number: '02', title: 'Tema & moto', detail: 'Filosofi tema dan tiga moto acara', keywords: 'tema motto filosofi' },
+  { id: 'theme', number: '02', title: 'Tema & moto', detail: 'Filosofi tema dan motto resmi acara', keywords: 'tema motto filosofi' },
   { id: 'about', number: '03', title: 'Filosofi visual', detail: 'Makna logo, palet warna, dan tipografi', keywords: 'logo warna tipografi visual' },
   { id: 'map-3d', number: '04', title: 'Peta kampus Gontor', detail: 'Jelajahi persebaran kampus melalui peta interaktif', keywords: 'peta indonesia kampus lokasi' },
   { id: 'shows', number: '05', title: 'Ragam pertunjukan', detail: 'Musik, teater, tari, seni rupa, dan multimedia', keywords: 'acara pentas musik drama tari seni' },

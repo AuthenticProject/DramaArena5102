@@ -43,7 +43,7 @@ export const IdePokokSection: React.FC = () => {
               </div>
 
               <div className="da-mahfudzot relative mt-5 border-t border-[#192E41]/15 pt-7 text-center">
-                <img src={importImage('wax-seal-teal.png')} alt="" aria-hidden="true" className="absolute -right-1 -top-5 h-12 w-12 object-contain" />
+                <img src={importImage('Stempel_Lilin_DA_Hijau.png')} alt="" aria-hidden="true" className="absolute -right-1 -top-5 h-12 w-12 object-contain" />
                 <p className="font-arabic text-3xl font-bold leading-loose text-[#325956] sm:text-5xl" dir="rtl">بِقَدْرِ الْكَدِّ تُكْتَسَبُ الْمَعَالِي</p>
                 <p className="mt-2 font-mileast text-base font-bold text-[#192E41]">Biqadril Kaddi Tuktasabul Ma'aaliy</p>
                 <p className="mx-auto mt-3 max-w-xl font-cormorant-sc text-xs font-semibold leading-6 tracking-wide text-[#325956]">“Sadar untuk berjuang, berjuang untuk berhasil. Jika sudah berhasil maka kemuliaan akan datang — Jer Basuki Mawa Beya (Setiap keberhasilan membutuhkan pengorbanan).”</p>
@@ -56,7 +56,7 @@ export const IdePokokSection: React.FC = () => {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
             <FadeIn delay={0.16}>
               <article className="da-archive-photo group relative min-h-[270px] overflow-hidden">
-                <img src={importImage('building.png')} alt="Balai Pertemuan Pondok Modern Darussalam Gontor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={importImage('015.Latar_Halftone_Pondok.jpeg')} alt="Balai Pertemuan Pondok Modern Darussalam Gontor" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B151F] via-[#0B151F]/25 to-transparent" />
                 <span className="absolute left-5 top-5 font-mono text-[9px] uppercase tracking-[.2em] text-[#F3E1B8]">Arsip historis / 01</span>
                 <div className="absolute bottom-0 left-0 right-0 p-6">

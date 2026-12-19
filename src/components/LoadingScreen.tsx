@@ -110,7 +110,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#F3E1B8] via-[#B58A3C] to-[#8E6B28] p-1.5 shadow-[0_0_35px_rgba(212,175,55,0.45)] flex items-center justify-center animate-spin-3d">
               <div className="w-full h-full rounded-full bg-[#101D2A] flex items-center justify-center p-3 sm:p-4 border border-[#B58A3C]/70 shadow-inner">
                 <img
-                  src={importImage('logo-da-putih.png')}
+                  src={importImage('003.Logo_DA_Putih.png')}
                   alt="Drama Arena 5102 Rotating Logo"
                   className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(212,175,55,0.4)]"
                 />
