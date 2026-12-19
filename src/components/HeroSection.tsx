@@ -164,15 +164,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <img
-                      src={importImage('logo-da-wave-transparent.png')}
-                      alt="Logo Ombak Drama Arena"
-                      className="h-11 w-auto object-contain"
+                      src={importImage('logo-da-putih.png')}
+                      alt="Logo Resmi Drama Arena 5102"
+                      className="h-12 w-auto object-contain"
                     />
-                    <img
-                      src={importImage('logo-da-monogram-transparent.png')}
-                      alt="Monogram DA 5102"
-                      className="h-10 w-auto object-contain opacity-90"
-                    />
+                    <div className="text-left">
+                      <div className="font-cormorant-sc text-[10px] tracking-[0.22em] uppercase text-[#B58A3C] font-bold">
+                        LAMBANG RESMI
+                      </div>
+                      <div className="font-alverata text-xs text-[#EDE8E2]/80">
+                        Monogram DA · Frame Prangko
+                      </div>
+                    </div>
                   </div>
                   <WaxSeal variant="gold" size="sm" />
                 </div>

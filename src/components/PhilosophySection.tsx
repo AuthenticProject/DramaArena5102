@@ -160,29 +160,23 @@ export const PhilosophySection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Two Official Logos */}
-              <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div className="rounded-xl bg-[#026f7a] border border-[#B58A3C]/45 p-5 flex flex-col items-center text-center">
+              {/* Single Official Logo */}
+              <div className="lg:col-span-5">
+                <div className="rounded-xl bg-[#053765] border border-[#B58A3C]/45 p-6 flex flex-col items-center text-center">
                   <img
-                    src={importImage('logo-da-wave-transparent.png')}
-                    alt="Logo Ombak Drama Arena"
-                    className="h-24 w-auto object-contain mb-3"
+                    src={importImage('logo-da-putih.png')}
+                    alt="Logo Resmi Drama Arena 5102"
+                    className="h-28 w-auto object-contain mb-4"
                   />
-                  <div className="font-mileast text-sm font-bold text-[#EDE8E2]">Logo Ombak DA</div>
-                  <div className="font-alverata text-[11px] text-[#EDE8E2]/75 mt-1">
-                    Resiliensi &amp; Ornamen Arabesque
+                  <div className="font-mileast text-lg font-bold text-[#EDE8E2]">
+                    Logo Resmi Drama Arena 5102
                   </div>
-                </div>
-                <div className="rounded-xl bg-[#053765] border border-[#B58A3C]/45 p-5 flex flex-col items-center text-center">
-                  <img
-                    src={importImage('logo-da-monogram-transparent.png')}
-                    alt="Monogram Interlocking DA"
-                    className="h-24 w-auto object-contain mb-3"
-                  />
-                  <div className="font-mileast text-sm font-bold text-[#EDE8E2]">Monogram DA</div>
-                  <div className="font-alverata text-[11px] text-[#EDE8E2]/75 mt-1">
-                    Keutuhan Ikatan Ukhuwah
+                  <div className="font-cormorant-sc text-[11px] tracking-[0.2em] uppercase text-[#B58A3C] font-bold mt-1">
+                    Monogram DA · Frame Prangko
                   </div>
+                  <p className="font-alverata text-xs text-[#EDE8E2]/80 mt-2.5 leading-relaxed max-w-sm">
+                    Monogram huruf D &amp; A sebagai implementasi Pagelaran Seni Akbar Drama Arena kelas 5 KMI, berbingkai prangko yang melambangkan sarana menyampaikan pesan.
+                  </p>
                 </div>
               </div>
 

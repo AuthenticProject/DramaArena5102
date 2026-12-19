@@ -41,8 +41,8 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B58A3C] rounded"
         >
           <img
-            src={importImage('logo-da-wave-transparent.png')}
-            alt="Logo Drama Arena 5102"
+            src={importImage('logo-da-biru.png')}
+            alt="Logo Resmi Drama Arena 5102"
             className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex flex-col">

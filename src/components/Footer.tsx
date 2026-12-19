@@ -77,8 +77,8 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <div className="flex items-center gap-3 mb-3">
               <img
-                src={importImage('logo-da-wave-transparent.png')}
-                alt="Logo Drama Arena 5102"
+                src={importImage('logo-da-putih.png')}
+                alt="Logo Resmi Drama Arena 5102"
                 className="h-10 w-auto object-contain"
               />
               <div>

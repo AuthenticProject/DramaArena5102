@@ -82,7 +82,7 @@ export const OpeningArchive: React.FC<OpeningArchiveProps> = ({ onEnter }) => {
             {/* Official Logo & Wax Seal Focal Point */}
             <div className="relative flex items-center justify-center gap-4 mb-6">
               <img
-                src={importImage('logo-da-wave-transparent.png')}
+                src={importImage('logo-da-biru.png')}
                 alt="Logo Resmi Drama Arena 5102"
                 className="h-20 sm:h-24 w-auto object-contain"
               />

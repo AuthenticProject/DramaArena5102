@@ -5,9 +5,9 @@ import { Waves, Sparkles, Copy, Check, Type, Bookmark } from 'lucide-react';
 import { importImage } from '../utils/assetHelpers';
 
 const philosophyItems = [
-  { title: 'The Great Wave of Kanagawa', subtitle: 'Kekuatan Alam, Ujian & Resiliensi', desc: 'Gelombang raksasa melambangkan kekuatan alam yang berada di luar kendali manusia. Dalam interpretasi filosofis, gelombang tersebut menggambarkan ujian, kesulitan, dan berbagai tantangan kehidupan. Manusia tidak selalu mampu mengendalikan keadaan yang dihadapinya, namun manusia tetap memiliki pilihan luhur untuk menentukan bagaimana ia menghadapi keadaan tersebut dengan kesadaran penuh.', icon: Waves },
-  { title: 'Ornamen Floral Arabesque', subtitle: 'Harmoni Seni Islam & Kesinambungan', desc: 'Sebagai seni ornamen yang berkembang megah dalam tradisi seni Islam, dengan karakteristik khas berupa sulur tumbuhan, dedaunan, dan pola geometris yang saling terhubung erat serta berulang secara harmonis. Menggambarkan jalinan ukhuwah santri yang tak terputus dan keindahan akhlak yang terus bersemi.', icon: Sparkles },
-  { title: 'Stilisasi Huruf D & A', subtitle: 'Simbol Pagelaran Seni Akbar DA', desc: 'Sebagai implementasi visual identitas resmi Drama Arena, yaitu perhelatan pagelaran seni akbar tahunan termegah di Pondok Modern Darussalam Gontor yang dikoordinasikan secara mandiri dan penuh dedikasi oleh siswa-siswa kelas 5 KMI demi mempersembahkan karya masterpiece sejati.', icon: Bookmark },
+  { title: 'Monogram Huruf D & A', subtitle: 'Simbol Pagelaran Seni Akbar DA', desc: 'Sebagai implementasi visual identitas resmi Drama Arena, yaitu perhelatan pagelaran seni akbar tahunan di Pondok Modern Darussalam Gontor yang diadakan setiap 1 tahun sekali dan dikoordinir oleh siswa-siswa kelas 5 KMI.', icon: Bookmark },
+  { title: 'Bingkai Prangko Filateli', subtitle: 'Sarana Menyampaikan Pesan', desc: 'Frame prangko yang membingkai monogram DA melambangkan bahwa Pagelaran Seni Akbar Drama Arena adalah sarana mulia dalam menyampaikan pesan dakwah, nilai perjuangan, dan keteladanan kepada seluruh hadirin.', icon: Sparkles },
+  { title: 'Kesatuan Identitas 5102', subtitle: 'Sadar dalam Perjuangan', desc: 'Satu lambang resmi yang utuh, tegas, dan mudah dikenang — merepresentasikan kekompakan serta keutuhan ukhuwah santri angkatan 5102.', icon: Waves },
 ];
 
 const colorPalette = [
@@ -19,7 +19,6 @@ const colorPalette = [
 
 export const AboutSection: React.FC = () => {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
-  const [selectedLogo, setSelectedLogo] = useState<'wave' | 'monogram'>('wave');
   const [customFontText, setCustomFontText] = useState('Sadar Dalam Perjuangan');
   const [activePaletteIndex, setActivePaletteIndex] = useState(0);
 
@@ -44,20 +43,20 @@ export const AboutSection: React.FC = () => {
             <span className="da-kicker da-kicker-dark justify-center"><span className="da-kicker-dot" /> FOLIO 04 / BRAND IDENTITY</span>
             <h2 className="mt-5 font-mileast text-4xl leading-none tracking-tight sm:text-6xl lg:text-7xl">Makna <em className="text-[#8E6B28]">&</em> Filosofi Lambang</h2>
             <FleuronDivider />
-            <p className="font-cormorant-sc text-xs uppercase tracking-[.2em] text-[#325956]">Harmonisasi Gelombang Kanagawa, Ornamen Arabesque, dan Monogram DA</p>
+            <p className="font-cormorant-sc text-xs uppercase tracking-[.2em] text-[#325956]">Monogram Huruf D &amp; A dalam Bingkai Prangko sebagai Sarana Penyampaian Pesan</p>
           </FadeIn>
 
           <div className="mb-16 grid gap-5 lg:grid-cols-[.85fr_1.15fr]">
             <FadeIn>
               <div className="da-logo-hero relative flex min-h-[430px] flex-col justify-between overflow-hidden p-7 sm:p-9">
-                <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[.18em] text-[#D4A853]"><span>Official emblem / 5102</span><span>0{selectedLogo === 'wave' ? 1 : 2}</span></div>
+                <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[.18em] text-[#D4A853]"><span>Official emblem / 5102</span><span>01</span></div>
                 <div className="relative mx-auto flex h-64 w-full max-w-sm items-center justify-center">
-                  <img key={selectedLogo} src={importImage(selectedLogo === 'wave' ? 'logo-da-wave-transparent.png' : 'logo-da-monogram-transparent.png')} alt={selectedLogo === 'wave' ? 'Logo Ornamen Ombak DA' : 'Logo Monogram DA'} className="da-logo-main-image h-full w-full object-contain drop-shadow-2xl" />
+                  <img src={importImage('logo-da-putih.png')} alt="Logo Resmi Drama Arena 5102" className="da-logo-main-image h-full w-full object-contain drop-shadow-2xl" />
                 </div>
                 <div className="border-t border-[#D4A853]/25 pt-5">
-                  <p className="font-cormorant-sc text-[9px] uppercase tracking-[.22em] text-[#D4A853]">{selectedLogo === 'wave' ? 'Varian 01 · Lambang Utama' : 'Varian 02 · Monogram'}</p>
-                  <h3 className="mt-2 font-mileast text-2xl text-[#F4EEE4]">{selectedLogo === 'wave' ? 'Ornamen Bentuk Ombak DA' : 'Monogram Interlocking DA'}</h3>
-                  <p className="mt-2 max-w-lg font-alverata text-sm leading-6 text-[#EDE8E2]/70">{selectedLogo === 'wave' ? 'Ornamen bentuk ombak simetris yang membentuk stilisasi huruf D & A, merepresentasikan kekuatan lautan perjuangan dan keanggunan seni Islam dalam satu segel paripurna.' : 'Monogram huruf D dan A yang saling mengunci dengan garis berkarakter tegas dan tekstur vintage, menegaskan nama dan identitas kuat acara Drama Arena.'}</p>
+                  <p className="font-cormorant-sc text-[9px] uppercase tracking-[.22em] text-[#D4A853]">Lambang Utama · Monogram DA</p>
+                  <h3 className="mt-2 font-mileast text-2xl text-[#F4EEE4]">Monogram DA Berbingkai Prangko</h3>
+                  <p className="mt-2 max-w-lg font-alverata text-sm leading-6 text-[#EDE8E2]/70">Monogram huruf D dan A yang saling terhubung dalam bingkai prangko klasik, melambangkan Pagelaran Seni Akbar Drama Arena sebagai sarana menyampaikan pesan.</p>
                 </div>
               </div>
             </FadeIn>
@@ -65,19 +64,6 @@ export const AboutSection: React.FC = () => {
             <FadeIn delay={0.12}>
               <div className="flex h-full flex-col justify-between border-y border-[#192E41]/20 py-6 lg:py-8">
                 <div>
-                  <span className="da-kicker da-kicker-dark">Pilih varian lambang</span>
-                  <div className="mt-5 grid grid-cols-2 gap-3" role="group" aria-label="Pilih varian lambang">
-                    <button type="button" aria-pressed={selectedLogo === 'wave'} onClick={() => setSelectedLogo('wave')} className={`da-logo-choice ${selectedLogo === 'wave' ? 'is-active' : ''}`}>
-                      <img src={importImage('logo-da-wave-transparent.png')} alt="" aria-hidden="true" />
-                      <span><small>VARIAN 01</small><strong>Wave Emblem</strong></span>
-                    </button>
-                    <button type="button" aria-pressed={selectedLogo === 'monogram'} onClick={() => setSelectedLogo('monogram')} className={`da-logo-choice ${selectedLogo === 'monogram' ? 'is-active' : ''}`}>
-                      <img src={importImage('logo-da-monogram-transparent.png')} alt="" aria-hidden="true" />
-                      <span><small>VARIAN 02</small><strong>DA Monogram</strong></span>
-                    </button>
-                  </div>
-                </div>
-                <div className="mt-10">
                   <span className="da-kicker da-kicker-dark">Anatomi identitas visual</span>
                   <div className="mt-5 space-y-0">
                     {philosophyItems.map((item, index) => {

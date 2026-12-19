@@ -272,7 +272,7 @@ button[title*="music" i] { border-radius: 3px !important; }
 .da-identity-section { background:linear-gradient(135deg,#f0ebe4 0%,#e6dfd5 48%,#f5f0e8 100%); }
 .da-identity-watermark {
   position:absolute; width:min(60vw,760px); aspect-ratio:1; right:-15%; top:5%;
-  background:url('../aset/logo-da-wave-transparent.png') center/contain no-repeat; opacity:.035; pointer-events:none;
+  background:url('../aset/logo-da-biru.png') center/contain no-repeat; opacity:.035; pointer-events:none;
 }
 .da-kicker-dark { color:#8e6b28; }
 .da-logo-hero {
@@ -414,7 +414,7 @@ button[title*="music" i] { border-radius: 3px !important; }
 
 /* Phase 06 — curated media archive */
 .da-media-section {color:#192e41;background:linear-gradient(135deg,#e9e2d8 0%,#f4efe7 48%,#e7dfd3 100%);}
-.da-media-watermark {position:absolute;inset:8% -12% auto auto;width:min(70vw,850px);aspect-ratio:1;background:url('../aset/logo-da-wave-transparent.png') center/contain no-repeat;opacity:.035;pointer-events:none;}
+.da-media-watermark {position:absolute;inset:8% -12% auto auto;width:min(70vw,850px);aspect-ratio:1;background:url('../aset/logo-da-biru.png') center/contain no-repeat;opacity:.035;pointer-events:none;}
 .da-media-topline {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 15px;border-bottom:1px solid rgba(181,138,60,.45);color:#8e6b28;font:8px 'Space Mono',monospace;letter-spacing:.12em;}
 .da-media-topline button {display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(181,138,60,.55);color:#192e41;background:rgba(250,248,245,.7);font:8px 'Space Mono',monospace;letter-spacing:.08em;transition:all .2s ease;}
 .da-media-topline button:hover {color:#f3e1b8;background:#192e41;}
