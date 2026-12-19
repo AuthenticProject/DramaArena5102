@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 import { ARCHIVE_GALLERY, type ArchiveGalleryItem } from '../data/archiveData';
 import { ArchiveLabel, EditorialImageFrame, HeritageDivider } from './archive';
@@ -66,7 +67,7 @@ export const GalleryArchiveSection: React.FC = () => {
           </p>
         </FadeIn>
 
-        {/* Category Filter */}
+        {/* Category Filter (with sliding layoutId highlight) */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
           {GALLERY_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -78,44 +79,71 @@ export const GalleryArchiveSection: React.FC = () => {
                   setSelectedCategory(cat);
                   setLightboxIndex(null);
                 }}
-                className={`px-4 py-2 rounded-lg font-cormorant-sc text-xs tracking-[0.18em] uppercase font-bold border transition-colors cursor-pointer ${
+                className={`relative px-4 py-2 rounded-lg font-cormorant-sc text-xs tracking-[0.18em] uppercase font-bold border transition-colors cursor-pointer overflow-hidden ${
                   active
-                    ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                    ? 'text-[#EDE8E2] border-[#B58A3C]'
                     : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/15 hover:border-[#B58A3C]'
                 }`}
               >
-                {cat}
+                {active && (
+                  <motion.span
+                    layoutId="gallery-cat-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 bg-[#053765]"
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Editorial Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item, idx) => (
-            <FadeIn key={item.id} delay={(idx % 6) * 0.04}>
-              <EditorialImageFrame
-                src={item.src}
-                alt={item.title}
-                caption={item.title}
-                archiveCode={item.archiveCode}
-                onClick={() => setLightboxIndex(idx)}
-              />
-            </FadeIn>
-          ))}
-        </div>
+        {/* Editorial Grid with animated layout filtering */}
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredItems.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                layout
+                initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 24, delay: (idx % 6) * 0.03 }}
+                whileHover={{ y: -6 }}
+                className="card-sheen rounded-xl"
+              >
+                <EditorialImageFrame
+                  src={item.src}
+                  alt={item.title}
+                  caption={item.title}
+                  archiveCode={item.archiveCode}
+                  onClick={() => setLightboxIndex(idx)}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* Lightbox with Previous / Next Navigation */}
+      <AnimatePresence>
       {activeItem && lightboxIndex !== null && (
-        <div
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#02182E]/90 backdrop-blur-sm"
           onClick={() => setLightboxIndex(null)}
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
         >
-          <div
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             className="relative max-w-4xl w-full bg-[#FAF8F5] text-[#053765] rounded-xl border-2 border-[#B58A3C] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -134,13 +162,20 @@ export const GalleryArchiveSection: React.FC = () => {
               </button>
             </div>
 
-            {/* Image Display */}
-            <div className="relative bg-[#032342] aspect-[16/10] flex items-center justify-center">
-              <img
-                src={activeItem.src}
-                alt={activeItem.title}
-                className="max-h-full max-w-full object-contain"
-              />
+            {/* Image Display with smooth transition */}
+            <div className="relative bg-[#032342] aspect-[16/10] flex items-center justify-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeItem.id}
+                  src={activeItem.src}
+                  alt={activeItem.title}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.02 }}
+                  transition={{ duration: 0.25 }}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </AnimatePresence>
 
               {filteredItems.length > 1 && (
                 <>
@@ -176,9 +211,10 @@ export const GalleryArchiveSection: React.FC = () => {
                 {activeItem.caption}
               </p>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </section>
   );
 };

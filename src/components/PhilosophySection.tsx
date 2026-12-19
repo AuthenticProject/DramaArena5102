@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 import { importImage } from '../utils/assetHelpers';
+import { Check } from 'lucide-react';
 import {
   ARCHIVE_META,
   PHILOSOPHY_PILLARS,
@@ -17,12 +19,34 @@ import {
 } from './archive';
 
 export const PhilosophySection: React.FC = () => {
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const watermarkX = useTransform(scrollYProgress, [0, 1], ['-6%', '8%']);
+
+  const handleCopyHex = (hex: string) => {
+    navigator.clipboard.writeText(hex).catch(() => {});
+    setCopiedHex(hex);
+    setTimeout(() => setCopiedHex(null), 1600);
+  };
+
   return (
     <section
+      ref={sectionRef}
       id="philosophy"
       className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-[#053765] text-[#EDE8E2] overflow-hidden"
     >
       <div className="absolute inset-0 archive-paper-grain opacity-50 pointer-events-none" />
+      <motion.div
+        aria-hidden="true"
+        style={{ x: watermarkX }}
+        className="pointer-events-none select-none absolute top-28 left-0 right-0 font-mileast italic font-bold text-[18vw] leading-none text-[#EDE8E2]/[0.03] whitespace-nowrap"
+      >
+        SADAR · KEINSYAFAN · UKHUWAH
+      </motion.div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
@@ -177,30 +201,46 @@ export const PhilosophySection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Four Official Palette Swatches */}
+              {/* Four Official Palette Swatches (interactive copy HEX) */}
               <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                {OFFICIAL_PALETTE.map((swatch) => (
-                  <div
-                    key={swatch.name}
-                    className="rounded-xl bg-[#FAF8F5] text-[#053765] p-3.5 border border-[#B58A3C]/35 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div
-                        className="h-14 w-full rounded-lg border border-[#053765]/15 mb-3 flex items-center justify-end p-2"
-                        style={{ backgroundColor: swatch.hex }}
-                      >
-                        <img src={swatch.seal} alt={swatch.name} className="w-8 h-8 object-contain" />
+                {OFFICIAL_PALETTE.map((swatch) => {
+                  const isCopied = copiedHex === swatch.hex;
+                  return (
+                    <motion.button
+                      key={swatch.name}
+                      type="button"
+                      onClick={() => handleCopyHex(swatch.hex)}
+                      whileHover={{ y: -6, scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                      title={`Klik untuk menyalin kode ${swatch.hex}`}
+                      className="card-sheen text-left rounded-xl bg-[#FAF8F5] text-[#053765] p-3.5 border border-[#B58A3C]/35 hover:border-[#B58A3C] flex flex-col justify-between cursor-pointer shadow-md"
+                    >
+                      <div>
+                        <div
+                          className="h-14 w-full rounded-lg border border-[#053765]/15 mb-3 flex items-center justify-end p-2"
+                          style={{ backgroundColor: swatch.hex }}
+                        >
+                          <img src={swatch.seal} alt={swatch.name} className="w-8 h-8 object-contain" />
+                        </div>
+                        <div className="font-mileast text-sm font-bold text-[#053765]">{swatch.name}</div>
+                        <div className="font-cormorant-sc text-[11px] tracking-wider text-[#B58A3C] font-bold inline-flex items-center gap-1">
+                          {isCopied ? (
+                            <>
+                              <Check className="w-3 h-3 text-[#026f7a]" />
+                              <span className="text-[#026f7a]">Tersalin!</span>
+                            </>
+                          ) : (
+                            <span>{swatch.hex}</span>
+                          )}
+                        </div>
                       </div>
-                      <div className="font-mileast text-sm font-bold text-[#053765]">{swatch.name}</div>
-                      <div className="font-cormorant-sc text-[11px] tracking-wider text-[#B58A3C] font-bold">
-                        {swatch.hex}
-                      </div>
-                    </div>
-                    <p className="font-alverata text-[11px] text-[#053765]/75 mt-2 leading-snug">
-                      {swatch.meaning}
-                    </p>
-                  </div>
-                ))}
+                      <p className="font-alverata text-[11px] text-[#053765]/75 mt-2 leading-snug">
+                        {swatch.meaning}
+                      </p>
+                    </motion.button>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 import { COMMITTEE_DATA, BUDGET_ITEMS, ARCHIVE_META } from '../data/archiveData';
 import type { CommitteeGroup } from '../types';
@@ -55,37 +56,58 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
           </p>
         </FadeIn>
 
-        {/* Mode Switcher: Panitia vs RAB */}
+        {/* Mode Switcher: Panitia vs RAB (with sliding layoutId indicator) */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
           <button
             type="button"
             onClick={() => setActiveTab('panitia')}
-            className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold border transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold border transition-colors cursor-pointer overflow-hidden ${
               activeTab === 'panitia'
-                ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                ? 'text-[#EDE8E2] border-[#B58A3C]'
                 : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/20 hover:border-[#B58A3C]'
             }`}
           >
-            <Users className="w-4 h-4 text-[#B58A3C]" />
-            <span>Direktori Panitia</span>
+            {activeTab === 'panitia' && (
+              <motion.span
+                layoutId="committee-tab-pill"
+                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                className="absolute inset-0 bg-[#053765]"
+              />
+            )}
+            <Users className="relative z-10 w-4 h-4 text-[#B58A3C]" />
+            <span className="relative z-10">Direktori Panitia</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('anggaran')}
-            className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold border transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center gap-2 px-6 py-2.5 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold border transition-colors cursor-pointer overflow-hidden ${
               activeTab === 'anggaran'
-                ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                ? 'text-[#EDE8E2] border-[#B58A3C]'
                 : 'bg-[#EDE8E2] text-[#053765] border-[#053765]/20 hover:border-[#B58A3C]'
             }`}
           >
-            <ShieldCheck className="w-4 h-4 text-[#B58A3C]" />
-            <span>Rencana Anggaran Biaya</span>
+            {activeTab === 'anggaran' && (
+              <motion.span
+                layoutId="committee-tab-pill"
+                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                className="absolute inset-0 bg-[#053765]"
+              />
+            )}
+            <ShieldCheck className="relative z-10 w-4 h-4 text-[#B58A3C]" />
+            <span className="relative z-10">Rencana Anggaran Biaya</span>
           </button>
         </div>
 
+        <AnimatePresence mode="wait">
         {activeTab === 'panitia' ? (
-          <>
+          <motion.div
+            key="tab-panitia"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28 }}
+          >
             {/* Search & Department Filter */}
             <div className="max-w-4xl mx-auto mb-10 space-y-4">
               <div className="relative max-w-md mx-auto">
@@ -175,10 +197,16 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
                 ))}
               </div>
             )}
-          </>
+          </motion.div>
         ) : (
           /* Budget Table (RAB) */
-          <FadeIn>
+          <motion.div
+            key="tab-anggaran"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28 }}
+          >
             <div className="max-w-3xl mx-auto bg-[#EDE8E2] border border-[#B58A3C]/50 rounded-xl p-6 sm:p-8 shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#053765]/15">
                 <div>
@@ -230,20 +258,30 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
                 Catatan: {ARCHIVE_META.proposalNote}
               </p>
             </div>
-          </FadeIn>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
 
       {/* Department / Member Dossier Modal */}
+      <AnimatePresence>
       {detailGroup && (
-        <div
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#02182E]/80 backdrop-blur-sm"
           onClick={() => setDetailGroup(null)}
           role="dialog"
           aria-modal="true"
           aria-label={`Detail Bagian ${detailGroup.role}`}
         >
-          <div
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-[#FAF8F5] text-[#053765] border-2 border-[#B58A3C] rounded-xl p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
@@ -281,9 +319,10 @@ export const CommitteeSection: React.FC<CommitteeSectionProps> = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </section>
   );
 };

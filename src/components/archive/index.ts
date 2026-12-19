@@ -6,3 +6,5 @@ export { ParchmentPanel } from './ParchmentPanel';
 export { ArchiveLabel } from './ArchiveLabel';
 export { HeritageDivider } from './HeritageDivider';
 export { EditorialImageFrame } from './EditorialImageFrame';
+export { ScrollMarquee } from './ScrollMarquee';
+export { CountUpNumber } from './CountUpNumber';

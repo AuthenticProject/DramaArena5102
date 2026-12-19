@@ -27,7 +27,7 @@ export const ArchivalCard: React.FC<ArchivalCardProps> = ({
       onClick={onClick}
       whileHover={{ y: -5, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
       whileTap={onClick ? { scale: 0.985 } : undefined}
-      className={`relative rounded-xl border p-6 sm:p-8 shadow-[0_12px_34px_-12px_rgba(5,55,101,0.14)] transition-[border-color,box-shadow] duration-300 hover:shadow-[0_22px_46px_-14px_rgba(5,55,101,0.24)] ${toneClasses} ${
+      className={`card-sheen relative rounded-xl border p-6 sm:p-8 shadow-[0_12px_34px_-12px_rgba(5,55,101,0.14)] transition-[border-color,box-shadow] duration-300 hover:shadow-[0_22px_46px_-14px_rgba(5,55,101,0.24)] ${toneClasses} ${
         onClick ? 'cursor-pointer' : ''
       } ${className}`}
     >

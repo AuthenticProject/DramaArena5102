@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Copy, CheckCheck, MessageCircle } from 'lucide-react';
 import { ARCHIVE_META, SPONSOR_TIERS } from '../data/archiveData';
 import { HeritageDivider } from './archive';
@@ -10,8 +11,6 @@ interface TicketModalProps {
 
 export const TicketModal: React.FC<TicketModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
-
-  if (!isOpen) return null;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(ARCHIVE_META.secretariat.bankAccount.replace(/-/g, ''));
@@ -27,18 +26,30 @@ export const TicketModal: React.FC<TicketModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Proposal Kemitraan Drama Arena 5102"
-    >
-      <div
-        className="fixed inset-0 bg-[#02182E]/85 backdrop-blur-sm"
-        onClick={onClose}
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Proposal Kemitraan Drama Arena 5102"
+        >
+          <div
+            className="fixed inset-0 bg-[#02182E]/85 backdrop-blur-sm"
+            onClick={onClose}
+          />
 
-      <div className="relative w-full max-w-4xl my-auto rounded-xl overflow-hidden z-10 bg-[#FAF8F5] text-[#053765] border-2 border-[#B58A3C] shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.93, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+            className="relative w-full max-w-4xl my-auto rounded-xl overflow-hidden z-10 bg-[#FAF8F5] text-[#053765] border-2 border-[#B58A3C] shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+          >
         <button
           type="button"
           onClick={onClose}
@@ -115,8 +126,10 @@ export const TicketModal: React.FC<TicketModalProps> = ({ isOpen, onClose }) => 
             <span>{copied ? 'Nomor Tersalin' : 'Salin Rekening'}</span>
           </button>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 export default TicketModal;

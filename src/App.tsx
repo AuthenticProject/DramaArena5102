@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { TicketModal } from './components/TicketModal';
 import { TrailerModal } from './components/TrailerModal';
 import { AudioPlayer } from './components/AudioPlayer';
+import { ScrollMarquee } from './components/archive';
 import type { ShowCategoryData } from './types';
 
 const SECTION_IDS = [
@@ -85,6 +86,7 @@ export function App() {
             onOpenSponsorshipModal={() => setIsSponsorshipModalOpen(true)}
             onNavigate={handleNavigate}
           />
+          <ScrollMarquee />
           <PhilosophySection />
           <CommitteeSection onNavigate={handleNavigate} />
           <PerformanceSection onOpenShowDetail={(show) => setActiveShow(show)} />

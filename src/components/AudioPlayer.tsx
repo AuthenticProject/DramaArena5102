@@ -45,13 +45,26 @@ export const AudioPlayer: React.FC = () => {
             <Disc className="w-4 h-4 text-[#053765]" />
           </div>
 
-          <div className="hidden sm:flex flex-col pr-1">
-            <span className="font-mileast text-xs font-bold text-[#EDE8E2] leading-tight">
-              {AUDIO_TRACK.title}
-            </span>
-            <span className="font-cormorant-sc text-[9px] tracking-[0.18em] uppercase text-[#B58A3C] font-bold">
-              {AUDIO_TRACK.subtitle}
-            </span>
+          <div className="hidden sm:flex items-center gap-2.5 pr-1">
+            <div className="flex flex-col">
+              <span className="font-mileast text-xs font-bold text-[#EDE8E2] leading-tight">
+                {AUDIO_TRACK.title}
+              </span>
+              <span className="font-cormorant-sc text-[9px] tracking-[0.18em] uppercase text-[#B58A3C] font-bold">
+                {AUDIO_TRACK.subtitle}
+              </span>
+            </div>
+            {isPlaying && !isMuted && (
+              <div className="flex items-end gap-[2px] h-3.5" aria-hidden="true">
+                {[0, 0.18, 0.36, 0.12].map((d, i) => (
+                  <span
+                    key={i}
+                    className="eq-bar w-[2.5px] h-full rounded-full bg-[#B58A3C]"
+                    style={{ animationDelay: `${d}s` }}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-1 pl-1 border-l border-[#EDE8E2]/15">

@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { importImage } from '../utils/assetHelpers';
 import { ARCHIVE_META } from '../data/archiveData';
 import { ArchiveLabel, HeritageDivider, StampFrame, WaxSeal } from './archive';
+import { CountUpNumber } from './archive/CountUpNumber';
 
 export const FleuronDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
   <HeritageDivider className={className} />
@@ -40,6 +41,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenSponsorshipModal,
   onNavigate,
 }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const logoParallaxY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const gridParallaxY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+
   const [pulseCount, setPulseCount] = useState(0);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -79,11 +89,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
-      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 bg-[#EDE8E2] text-[#053765] editorial-grid-lines overflow-hidden"
+      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 bg-[#EDE8E2] text-[#053765] overflow-hidden"
     >
+      {/* Parallax Architectural Grid */}
+      <motion.div
+        aria-hidden="true"
+        style={{ y: gridParallaxY }}
+        className="absolute inset-0 editorial-grid-lines pointer-events-none"
+      />
       {/* Subtle Paper Grain */}
       <div className="absolute inset-0 archive-paper-grain pointer-events-none" />
+      {/* Soft Ambient Golden Halo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full bg-[#B58A3C]/12 blur-[110px]"
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Top Archival Metadata Strip */}
@@ -108,6 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08 }}
+            style={{ y: textParallaxY }}
             className="lg:col-span-7 text-left"
           >
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded bg-[#026f7a]/10 border border-[#026f7a]/30 text-[#026f7a] font-cormorant-sc text-xs tracking-[0.24em] uppercase font-bold mb-5">
@@ -150,16 +173,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </button>
             </div>
 
-            {/* Proposal Figures Row (from Draf Proposal DA 5102) */}
+            {/* Proposal Figures Row with animated CountUp */}
             <div className="mt-10 pt-6 border-t border-[#053765]/15 grid grid-cols-3 gap-4 max-w-lg">
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">{ARCHIVE_META.participantsCount}</div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">
+                  <CountUpNumber target={450} />
+                </div>
                 <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
                   Siswa Kelas 5 KMI
                 </div>
               </div>
               <div>
-                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">{ARCHIVE_META.audienceEstimate}</div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">
+                  <CountUpNumber target={6000} suffix="+" />
+                </div>
                 <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
                   Estimasi Penonton
                 </div>
@@ -179,7 +206,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 relative"
-            style={{ perspective: 1100 }}
+            style={{ perspective: 1100, y: logoParallaxY }}
           >
             <motion.div
               onMouseMove={handleCardMove}

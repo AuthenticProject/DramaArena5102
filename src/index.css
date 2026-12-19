@@ -50,12 +50,65 @@ html, body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23grain)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Editorial Gold Metallic Text */
+/* Editorial Gold Metallic Text with subtle living shimmer */
+@keyframes gold-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .gold-text {
-  background: linear-gradient(135deg, #8C6828 0%, #B58A3C 42%, #E5C989 65%, #B58A3C 82%, #8C6828 100%);
+  background: linear-gradient(120deg, #8C6828 0%, #B58A3C 28%, #F3E0A8 50%, #B58A3C 72%, #8C6828 100%);
+  background-size: 220% 220%;
+  animation: gold-shimmer 7s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Smooth infinite archival marquee */
+@keyframes da-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.da-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: da-marquee 32s linear infinite;
+}
+
+.da-marquee-wrap:hover .da-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Tactile gold light sheen on interactive cards */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(243, 227, 194, 0.14) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.card-sheen:hover::before {
+  transform: translateX(120%);
+}
+
+/* Animated equalizer bars for AudioPlayer */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
 }
 
 /* Vintage Postal Stamp Perforated Border */
