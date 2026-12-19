@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { importImage } from '../utils/assetHelpers';
 
@@ -11,9 +12,7 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { id: 'hero', label: 'Identitas' },
   { id: 'philosophy', label: 'Falsafah' },
-  { id: 'journey', label: 'Perjalanan' },
   { id: 'people', label: 'Panitia' },
-  { id: 'curtain', label: 'Produksi' },
   { id: 'performance', label: 'Pagelaran' },
   { id: 'gallery', label: 'Galeri' },
   { id: 'sponsorship', label: 'Kemitraan' },
@@ -25,6 +24,12 @@ export const Header: React.FC<HeaderProps> = ({
   activeSection,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const handleNav = (id: string) => {
     onNavigate(id);
@@ -70,7 +75,11 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute left-3 right-3 bottom-0.5 h-[2px] bg-[#B58A3C]" />
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute left-3 right-3 bottom-0.5 h-[2px] bg-[#B58A3C]"
+                  />
                 )}
               </button>
             );
@@ -100,40 +109,55 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
+      {/* Animated Scroll Reading Progress Bar */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+        className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#026f7a] via-[#B58A3C] to-[#053765]"
+      />
+
       {/* Lightweight Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#EDE8E2] border-t border-[#053765]/15 px-5 py-4 shadow-xl">
-          <nav className="grid grid-cols-2 gap-2" aria-label="Navigasi Mobile">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNav(item.id)}
-                  className={`px-3 py-2.5 rounded-lg text-left font-cormorant-sc text-xs tracking-[0.16em] uppercase font-bold border transition-colors ${
-                    isActive
-                      ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
-                      : 'bg-[#FAF8F5] text-[#053765] border-[#053765]/15'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenSponsorshipModal();
-            }}
-            className="mt-3 w-full py-2.5 rounded-lg bg-[#053765] text-[#EDE8E2] border border-[#B58A3C] font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold"
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-[#EDE8E2] border-t border-[#053765]/15 px-5 py-4 shadow-xl"
           >
-            Ajukan Proposal Kemitraan
-          </button>
-        </div>
-      )}
+            <nav className="grid grid-cols-2 gap-2" aria-label="Navigasi Mobile">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNav(item.id)}
+                    className={`px-3 py-2.5 rounded-lg text-left font-cormorant-sc text-xs tracking-[0.16em] uppercase font-bold border transition-colors ${
+                      isActive
+                        ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                        : 'bg-[#FAF8F5] text-[#053765] border-[#053765]/15'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSponsorshipModal();
+              }}
+              className="mt-3 w-full py-2.5 rounded-lg bg-[#053765] text-[#EDE8E2] border border-[#B58A3C] font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold"
+            >
+              Ajukan Proposal Kemitraan
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

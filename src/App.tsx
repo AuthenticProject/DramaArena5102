@@ -4,9 +4,7 @@ import { OpeningArchive } from './components/OpeningArchive';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PhilosophySection } from './components/PhilosophySection';
-import { JourneySection } from './components/JourneySection';
 import { CommitteeSection } from './components/CommitteeSection';
-import { BehindCurtainSection } from './components/BehindCurtainSection';
 import { PerformanceSection } from './components/PerformanceSection';
 import { GalleryArchiveSection } from './components/GalleryArchiveSection';
 import { SponsorshipSection } from './components/SponsorshipSection';
@@ -19,9 +17,7 @@ import type { ShowCategoryData } from './types';
 const SECTION_IDS = [
   'hero',
   'philosophy',
-  'journey',
   'people',
-  'curtain',
   'performance',
   'gallery',
   'sponsorship',
@@ -90,9 +86,7 @@ export function App() {
             onNavigate={handleNavigate}
           />
           <PhilosophySection />
-          <JourneySection />
           <CommitteeSection onNavigate={handleNavigate} />
-          <BehindCurtainSection />
           <PerformanceSection onOpenShowDetail={(show) => setActiveShow(show)} />
           <GalleryArchiveSection />
           <SponsorshipSection onOpenSponsorshipModal={() => setIsSponsorshipModalOpen(true)} />

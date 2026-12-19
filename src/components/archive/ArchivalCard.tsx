@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 interface ArchivalCardProps {
   children: React.ReactNode;
@@ -22,10 +23,12 @@ export const ArchivalCard: React.FC<ArchivalCardProps> = ({
   }[tone];
 
   return (
-    <div
+    <motion.div
       onClick={onClick}
-      className={`relative rounded-xl border p-6 sm:p-8 shadow-[0_12px_34px_-12px_rgba(5,55,101,0.14)] transition-all duration-300 ${toneClasses} ${
-        onClick ? 'cursor-pointer hover:-translate-y-1 hover:shadow-[0_20px_42px_-12px_rgba(5,55,101,0.22)]' : ''
+      whileHover={{ y: -5, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
+      whileTap={onClick ? { scale: 0.985 } : undefined}
+      className={`relative rounded-xl border p-6 sm:p-8 shadow-[0_12px_34px_-12px_rgba(5,55,101,0.14)] transition-[border-color,box-shadow] duration-300 hover:shadow-[0_22px_46px_-14px_rgba(5,55,101,0.24)] ${toneClasses} ${
+        onClick ? 'cursor-pointer' : ''
       } ${className}`}
     >
       <span className="reg-mark reg-tl" />
@@ -43,7 +46,7 @@ export const ArchivalCard: React.FC<ArchivalCardProps> = ({
       )}
 
       {children}
-    </div>
+    </motion.div>
   );
 };
 export default ArchivalCard;

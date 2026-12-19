@@ -99,14 +99,12 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <div className="grid grid-cols-2 gap-2 font-cormorant-sc text-xs tracking-wider uppercase">
               {[
-                ['hero', '02. Identitas'],
-                ['philosophy', '03. Falsafah'],
-                ['journey', '04. Perjalanan'],
-                ['people', '05. Panitia'],
-                ['curtain', '06. Produksi'],
-                ['performance', '07. Pagelaran'],
-                ['gallery', '08. Galeri'],
-                ['sponsorship', '09. Kemitraan'],
+                ['hero', '01. Identitas'],
+                ['philosophy', '02. Falsafah'],
+                ['people', '03. Panitia'],
+                ['performance', '04. Pagelaran'],
+                ['gallery', '05. Galeri'],
+                ['sponsorship', '06. Kemitraan'],
               ].map(([id, label]) => (
                 <button
                   key={id}

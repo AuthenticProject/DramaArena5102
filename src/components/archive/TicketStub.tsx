@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 interface TicketStubProps {
   number: string;
@@ -20,15 +21,17 @@ export const TicketStub: React.FC<TicketStubProps> = ({
   className = '',
 }) => {
   return (
-    <article
-      className={`ticket-stub-notches relative bg-[#FAF8F5] text-[#053765] border border-[#B58A3C]/50 rounded-lg p-6 sm:p-7 shadow-[0_10px_28px_-10px_rgba(5,55,101,0.18)] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${className}`}
+    <motion.article
+      whileHover={{ y: -6, scale: 1.01 }}
+      transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+      className={`ticket-stub-notches relative bg-[#FAF8F5] text-[#053765] border border-[#B58A3C]/50 rounded-lg p-6 sm:p-7 shadow-[0_10px_28px_-10px_rgba(5,55,101,0.18)] hover:shadow-[0_22px_42px_-12px_rgba(5,55,101,0.28)] flex flex-col justify-between transition-shadow duration-300 ${className}`}
       style={{ '--notch-bg': notchBg } as React.CSSProperties}
     >
       <div>
         {/* Ticket Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-dashed border-[#053765]/25">
           <span className="font-cormorant-sc text-[11px] tracking-[0.24em] font-bold text-[#026f7a] uppercase">
-            MOTO {number}
+            MOTTO RESMI · {number}
           </span>
           <span className="font-cormorant-sc text-[10px] tracking-[0.2em] font-bold text-[#B58A3C] uppercase">
             Est. 2027
@@ -67,7 +70,7 @@ export const TicketStub: React.FC<TicketStubProps> = ({
           </span>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };
 export default TicketStub;

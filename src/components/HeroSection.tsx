@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { importImage } from '../utils/assetHelpers';
 import { ARCHIVE_META } from '../data/archiveData';
@@ -40,6 +40,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenSponsorshipModal,
   onNavigate,
 }) => {
+  const [pulseCount, setPulseCount] = useState(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const spotX = useMotionValue(50);
+  const spotY = useMotionValue(50);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), {
+    stiffness: 180,
+    damping: 20,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 180,
+    damping: 20,
+  });
+  const spotBg = useTransform(
+    [spotX, spotY],
+    ([x, y]) =>
+      `radial-gradient(280px circle at ${x}% ${y}%, rgba(181,138,60,0.34), rgba(2,111,122,0.14) 42%, transparent 72%)`
+  );
+
+  const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    mouseX.set(px - 0.5);
+    mouseY.set(py - 0.5);
+    spotX.set(px * 100);
+    spotY.set(py * 100);
+  };
+
+  const handleCardLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+    spotX.set(50);
+    spotY.set(50);
+  };
+
   return (
     <section
       id="hero"
@@ -136,51 +173,128 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </motion.div>
 
-          {/* Right Layered Archival Exhibition (5 cols) */}
+          {/* Right Interactive 3D Official Logo Showcase (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.16 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 relative"
+            style={{ perspective: 1100 }}
           >
-            {/* Primary Key Visual Envelope Stamp */}
-            <StampFrame postmarkText="KMI PMDG · 5102" stampBg="#EDE8E2" className="max-w-md mx-auto">
-              <div className="relative bg-[#053765] rounded p-5 sm:p-6 text-[#EDE8E2] overflow-hidden">
-                <div className="flex items-center justify-between text-[10px] font-cormorant-sc tracking-[0.22em] uppercase text-[#B58A3C] font-bold mb-3">
-                  <span>OFFICIAL KEY VISUAL</span>
-                  <span>DA · 5102</span>
-                </div>
-
-                <div className="relative aspect-[4/3] rounded overflow-hidden bg-[#032342] border border-[#B58A3C]/35 flex items-center justify-center p-2">
-                  <img
-                    src={importImage('Amplop.png')}
-                    alt="Key Visual Amplop dan Segel Emas Drama Arena 5102"
-                    className="w-full h-full object-contain"
+            <motion.div
+              onMouseMove={handleCardMove}
+              onMouseLeave={handleCardLeave}
+              onClick={() => setPulseCount((c) => c + 1)}
+              style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+              whileTap={{ scale: 0.985 }}
+              className="cursor-pointer select-none"
+              title="Arahkan kursor atau klik lambang resmi"
+            >
+              <StampFrame postmarkText="KMI PMDG · 5102" stampBg="#EDE8E2" className="max-w-md mx-auto">
+                <div className="relative bg-gradient-to-br from-[#053765] via-[#042c52] to-[#021b33] rounded p-6 sm:p-8 text-[#EDE8E2] overflow-hidden min-h-[360px] flex flex-col items-center justify-center">
+                  {/* Interactive Cursor Spotlight */}
+                  <motion.div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{ background: spotBg }}
                   />
-                </div>
 
-                <HeritageDivider tone="dark" className="my-4" />
+                  {/* Subtle Shimmer Sweep */}
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ x: ['-140%', '240%'] }}
+                    transition={{ duration: 5.5, repeat: Infinity, repeatDelay: 2.5, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F3E3C2]/15 to-transparent -skew-x-12"
+                  />
 
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                  {/* Ambient Orbiting Rings */}
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+                    className="pointer-events-none absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-dashed border-[#B58A3C]/35"
+                  />
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+                    className="pointer-events-none absolute w-52 h-52 sm:w-56 sm:h-56 rounded-full border border-[#026f7a]/45"
+                  />
+
+                  {/* Click Ripple Ring */}
+                  {pulseCount > 0 && (
+                    <motion.span
+                      key={pulseCount}
+                      aria-hidden="true"
+                      initial={{ scale: 0.4, opacity: 0.7 }}
+                      animate={{ scale: 2.1, opacity: 0 }}
+                      transition={{ duration: 0.85, ease: 'easeOut' }}
+                      className="pointer-events-none absolute w-40 h-40 rounded-full border-2 border-[#B58A3C]"
+                    />
+                  )}
+
+                  {/* Floating Sparkle Particles */}
+                  {[
+                    { top: '14%', left: '16%', dur: 3.4, delay: 0 },
+                    { top: '20%', right: '14%', dur: 4.1, delay: 0.6 },
+                    { bottom: '20%', left: '14%', dur: 3.8, delay: 1.1 },
+                    { bottom: '16%', right: '18%', dur: 3.2, delay: 0.4 },
+                  ].map((pt, i) => (
+                    <motion.span
+                      key={i}
+                      aria-hidden="true"
+                      style={{ top: pt.top, left: pt.left, right: pt.right, bottom: pt.bottom }}
+                      animate={{ y: [0, -8, 0], opacity: [0.35, 1, 0.35], scale: [0.9, 1.25, 0.9] }}
+                      transition={{ duration: pt.dur, delay: pt.delay, repeat: Infinity, ease: 'easeInOut' }}
+                      className="pointer-events-none absolute text-[#B58A3C] text-xs"
+                    >
+                      ✦
+                    </motion.span>
+                  ))}
+
+                  {/* Floating Official Logo Centerpiece */}
+                  <motion.div
+                    style={{ transform: 'translateZ(42px)' }}
+                    animate={{ y: [0, -9, 0] }}
+                    transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+                    whileHover={{ scale: 1.07 }}
+                    className="relative z-10 flex items-center justify-center my-4"
+                  >
+                    <motion.div
+                      aria-hidden="true"
+                      animate={{ scale: [1, 1.14, 1], opacity: [0.22, 0.42, 0.22] }}
+                      transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute w-44 h-44 rounded-full bg-[#B58A3C] blur-3xl"
+                    />
                     <img
                       src={importImage('003.Logo_DA_Putih.png')}
                       alt="Logo Resmi Drama Arena 5102"
-                      className="h-12 w-auto object-contain"
+                      className="relative h-44 sm:h-52 w-auto object-contain drop-shadow-[0_18px_36px_rgba(2,24,46,0.75)]"
                     />
-                    <div className="text-left">
-                      <div className="font-cormorant-sc text-[10px] tracking-[0.22em] uppercase text-[#B58A3C] font-bold">
-                        LAMBANG RESMI
-                      </div>
-                      <div className="font-alverata text-xs text-[#EDE8E2]/80">
-                        Monogram DA · Frame Prangko
-                      </div>
+                  </motion.div>
+
+                  <motion.div
+                    style={{ transform: 'translateZ(26px)' }}
+                    className="relative z-10 text-center mt-2"
+                  >
+                    <div className="font-cormorant-sc text-[11px] tracking-[0.3em] uppercase text-[#B58A3C] font-bold">
+                      DRAMA ARENA · 5102
                     </div>
+                    <div className="font-mileast italic text-lg text-[#EDE8E2]/90 mt-0.5">
+                      {ARCHIVE_META.motto}
+                    </div>
+                  </motion.div>
+
+                  {/* Bottom Subtle Postmark & Seal */}
+                  <div className="relative z-10 w-full mt-5 pt-4 border-t border-[#EDE8E2]/15 flex items-center justify-between gap-2">
+                    <span className="font-cormorant-sc text-[10px] tracking-[0.22em] uppercase text-[#EDE8E2]/65 font-bold">
+                      Interaktif · Gerakkan Kursor / Klik
+                    </span>
+                    <WaxSeal variant="gold" size="sm" />
                   </div>
-                  <WaxSeal variant="gold" size="sm" />
                 </div>
-              </div>
-            </StampFrame>
+              </StampFrame>
+            </motion.div>
           </motion.div>
         </div>
       </div>
