@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
-import type { ShowCategoryData } from '../types';
+import React from 'react';
+import { X } from 'lucide-react';
+import { ShowCategoryData } from '../types';
 
 interface TrailerModalProps {
   show: ShowCategoryData | null;
@@ -8,94 +8,63 @@ interface TrailerModalProps {
 }
 
 export const TrailerModal: React.FC<TrailerModalProps> = ({ show, onClose }) => {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!show) return;
-    const previousOverflow = document.body.style.overflow;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      const dialog = document.querySelector<HTMLElement>('.da-show-modal[role="dialog"]');
-      if (!dialog) return;
-      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      ));
-      if (focusable.length === 0) {
-        event.preventDefault();
-        dialog.focus();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-      previousFocus?.focus();
-    };
-  }, [show, onClose]);
-
   if (!show) return null;
 
   return (
-    <div className="da-show-modal-layer" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <section className="da-show-modal" role="dialog" aria-modal="true" aria-labelledby="da-show-modal-title" tabIndex={-1}>
-        <div className="da-show-modal-visual">
-          <img src={show.img} alt="" />
-          <div className="da-show-modal-shade" />
-          <button ref={closeButtonRef} type="button" onClick={onClose} className="da-show-modal-close" aria-label="Tutup detail pertunjukan">
-            <X size={18} />
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={show.title}
+    >
+      <div
+        className="fixed inset-0 bg-[#02182E]/85 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      <div className="relative w-full max-w-lg rounded-xl overflow-hidden z-10 bg-[#FAF8F5] border-2 border-[#B58A3C] shadow-2xl text-[#053765]">
+        <div className="relative h-56 bg-[#053765]">
+          <img
+            src={show.img}
+            alt={show.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#053765] via-[#053765]/50 to-transparent" />
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute top-4 right-4 p-2 rounded-full cursor-pointer transition-colors bg-[#EDE8E2] text-[#053765] hover:bg-[#B58A3C] hover:text-[#EDE8E2] shadow"
+            aria-label="Tutup rincian pertunjukan"
+          >
+            <X className="w-4 h-4" />
           </button>
-          <div className="da-show-modal-heading">
-            <span>{show.number} / 04 · {show.category}</span>
-            <h2 id="da-show-modal-title">{show.title}</h2>
+          <div className="absolute bottom-4 left-5 right-5">
+            <div className="font-cormorant-sc text-xs tracking-[0.22em] text-[#B58A3C] font-bold uppercase mb-1">
+              {show.category}
+            </div>
+            <h3 className="font-mileast font-bold text-2xl text-[#EDE8E2]">
+              {show.title}
+            </h3>
           </div>
         </div>
-        <div className="da-show-modal-content">
-          <div className="da-show-modal-intro">
-            <span className="da-kicker da-kicker-dark"><span className="da-kicker-dot" /> CATATAN PENTAS</span>
-            <p>{show.desc || 'Rangkaian sajian dalam Pagelaran Seni Akbar Drama Arena 5102.'}</p>
+
+        <div className="p-6 bg-[#FAF8F5]">
+          <div className="font-cormorant-sc text-xs tracking-[0.22em] uppercase mb-3 text-[#026f7a] font-bold">
+            ✦ Rangkaian Sajian Pentas
           </div>
-          <div className="da-show-modal-list-heading">
-            <span>RANGKAIAN SAJIAN</span>
-            <span>{String(show.items.length).padStart(2, '0')} MATERI</span>
-          </div>
-          <ol className="da-show-act-list">
-            {show.items.map((item, index) => (
-              <li key={item}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <strong>{item}</strong>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </li>
+          <div className="flex flex-wrap gap-2">
+            {show.items.map((item) => (
+              <span
+                key={item}
+                className="font-cormorant-sc text-xs px-3.5 py-1.5 rounded bg-[#EDE8E2] border border-[#B58A3C]/45 text-[#053765] font-bold uppercase tracking-wider"
+              >
+                {item}
+              </span>
             ))}
-          </ol>
-          <div className="da-show-modal-footer">
-            <span>DRAMA ARENA 5102 · PMDG</span>
-            <button type="button" onClick={onClose}>KEMBALI KE INDEKS <span>↗</span></button>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 };
-
 export default TrailerModal;

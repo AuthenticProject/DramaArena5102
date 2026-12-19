@@ -1,99 +1,77 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Play, Pause, Volume2, VolumeX, Disc } from 'lucide-react';
+import { AUDIO_TRACK } from '../data/archiveData';
 
 export const AudioPlayer: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const audioUrl = `${import.meta.env.BASE_URL}Teruslah%20Percaya%20-%20Official%20Music%20Video%20-%20(OST%20Percaya%20Asa%20Short%20Movie).mp3`;
-
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = 0.55;
-  }, []);
-
   const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (audio.paused) {
-      audio.play().catch(() => setIsPlaying(false));
-    } else {
+    if (isPlaying) {
       audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio.volume = 0.5;
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
     }
   };
 
   const toggleMute = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.muted = !audio.muted;
-    setIsMuted(audio.muted);
+    audio.muted = !isMuted;
+    setIsMuted(!isMuted);
   };
 
   return (
     <>
-      <audio
-        ref={audioRef}
-        src={audioUrl}
-        loop
-        preload="none"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-      />
+      <audio ref={audioRef} src={AUDIO_TRACK.url} loop preload="none" />
 
-      {/* Floating Audio Control Player Widget */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2 pointer-events-auto">
-        <div className="flex items-center gap-3 p-2 pl-3.5 rounded-full bg-[#101D2A]/90 backdrop-blur-md border border-[#B58A3C]/50 shadow-2xl transition-all duration-300 hover:scale-105 hover:border-[#D4AF37]">
-          {/* Animated Vinyl Disc */}
-          <div className="relative flex items-center justify-center" aria-hidden="true">
-            <div
-              className={`w-8 h-8 rounded-full bg-gradient-to-tr from-[#8E6B28] via-[#B58A3C] to-[#F3E1B8] flex items-center justify-center shadow-md ${isPlaying ? 'animate-spin' : ''}`}
-              style={{ animationDuration: '6s' }}
-            >
-              <Disc className="w-4 h-4 text-[#101D2A]" />
-            </div>
+      <div className="fixed bottom-5 right-5 z-40 pointer-events-auto">
+        <div className="flex items-center gap-2.5 p-2 pl-3 rounded-full bg-[#053765]/95 backdrop-blur-md border border-[#B58A3C]/65 shadow-xl text-[#EDE8E2]">
+          <div
+            className={`w-8 h-8 rounded-full bg-[#B58A3C] flex items-center justify-center ${
+              isPlaying ? 'animate-spin' : ''
+            }`}
+            style={{ animationDuration: '8s' }}
+          >
+            <Disc className="w-4 h-4 text-[#053765]" />
           </div>
 
-          {/* Track Info */}
-          <div className="flex flex-col pr-1 min-w-[110px]">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-[#EDE8E2] truncate max-w-[120px] font-sans">
-                Teruslah Percaya
-              </span>
-              {isPlaying && (
-                <span className="flex items-end gap-0.5 h-3" aria-label="Sedang diputar">
-                  <span className="w-0.5 bg-[#D4AF37] rounded-full h-2 animate-pulse" />
-                  <span className="w-0.5 bg-[#F3E1B8] rounded-full h-3 animate-pulse" />
-                  <span className="w-0.5 bg-[#D4AF37] rounded-full h-1.5 animate-pulse" />
-                </span>
-              )}
-            </div>
-            <span className="text-[9px] text-[#D4AF37] font-mono tracking-wider uppercase font-semibold">
-              OST DA 5102
+          <div className="hidden sm:flex flex-col pr-1">
+            <span className="font-mileast text-xs font-bold text-[#EDE8E2] leading-tight">
+              {AUDIO_TRACK.title}
+            </span>
+            <span className="font-cormorant-sc text-[9px] tracking-[0.18em] uppercase text-[#B58A3C] font-bold">
+              {AUDIO_TRACK.subtitle}
             </span>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-1 pl-1 border-l border-white/10">
+          <div className="flex items-center gap-1 pl-1 border-l border-[#EDE8E2]/15">
             <button
               type="button"
               onClick={togglePlay}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[#EDE8E2] hover:text-[#D4AF37] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-colors cursor-pointer"
-              title={isPlaying ? 'Jeda Musik' : 'Putar Musik'}
-              aria-label={isPlaying ? 'Jeda musik' : 'Putar musik'}
-              aria-pressed={isPlaying}
+              className="p-1.5 rounded-full text-[#EDE8E2] hover:text-[#B58A3C] transition-colors cursor-pointer"
+              title={isPlaying ? 'Jeda Audio' : 'Putar Audio Arsip'}
+              aria-label={isPlaying ? 'Jeda audio' : 'Putar audio'}
             >
-              {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
+              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
             </button>
             <button
               type="button"
               onClick={toggleMute}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[#EDE8E2]/70 hover:text-[#D4AF37] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-colors cursor-pointer"
-              title={isMuted ? 'Batal bisukan' : 'Bisukan suara'}
-              aria-label={isMuted ? 'Aktifkan suara' : 'Bisukan suara'}
-              aria-pressed={isMuted}
+              className="p-1.5 rounded-full text-[#EDE8E2]/75 hover:text-[#B58A3C] transition-colors cursor-pointer"
+              title={isMuted ? 'Bunyikan' : 'Bisukan'}
+              aria-label={isMuted ? 'Bunyikan audio' : 'Bisukan audio'}
             >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5" />}
+              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>

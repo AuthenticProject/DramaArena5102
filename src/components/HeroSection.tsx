@@ -1,181 +1,194 @@
-import React, { useState } from 'react';
-import { FadeIn } from './FadeIn';
-import { ArrowRight, ArrowUpRight, MapPin, Calendar, Sparkles } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { importImage } from '../utils/assetHelpers';
+import { ARCHIVE_META } from '../data/archiveData';
+import { ArchiveLabel, HeritageDivider, StampFrame, WaxSeal } from './archive';
+
+export const FleuronDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <HeritageDivider className={className} />
+);
+
+export const SectionLabel: React.FC<{ text: string }> = ({ text }) => (
+  <ArchiveLabel text={text} tone="navy" />
+);
+
+export const GoldButton: React.FC<{ onClick?: () => void; label: string; outline?: boolean }> = ({
+  onClick,
+  label,
+  outline = false,
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className={`px-6 py-3 rounded-lg font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold transition-colors cursor-pointer ${
+      outline
+        ? 'bg-transparent text-[#053765] border border-[#053765]/35 hover:border-[#B58A3C]'
+        : 'bg-[#053765] text-[#EDE8E2] border border-[#B58A3C] hover:bg-[#026f7a]'
+    }`}
+  >
+    {label}
+  </button>
+);
 
 interface HeroSectionProps {
   onOpenSponsorshipModal: () => void;
   onNavigate: (sectionId: string) => void;
 }
 
-export const FleuronDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`flex items-center gap-3 my-3 w-full max-w-xs mx-auto ${className}`}>
-    <div className="flex-1 h-px bg-gradient-to-r from-transparent to-[#B58A3C]/60" />
-    <span className="text-[#D4AF37] text-xs font-serif">✦</span>
-    <div className="flex-1 h-px bg-gradient-to-l from-transparent to-[#B58A3C]/60" />
-  </div>
-);
-
-export const SectionLabel: React.FC<{ text: string }> = ({ text }) => (
-  <span className="font-mono text-[11px] tracking-[0.28em] uppercase font-bold text-[#D4AF37]">
-    ✦ {text} ✦
-  </span>
-);
-
-export const GoldButton: React.FC<{ onClick?: () => void; label: string; outline?: boolean }> = ({
-  onClick, label, outline = false
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="group relative px-7 py-3 font-mono font-bold uppercase tracking-widest text-xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-md rounded-xl"
-    style={{
-      background: outline ? 'transparent' : 'linear-gradient(135deg, #F3E1B8 0%, #D4A853 50%, #B58A3C 100%)',
-      color: outline ? '#EDE8E2' : '#192E41',
-      border: outline ? '1.5px solid rgba(181, 138, 60, 0.5)' : '1.5px solid #D4AF37',
-      letterSpacing: '0.14em'
-    }}
-  >
-    {label} <span className="inline-block transition-transform group-hover:translate-x-1 ml-1">→</span>
-  </button>
-);
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenSponsorshipModal, onNavigate }) => {
-  const [activeHeroTab, setActiveHeroTab] = useState<'wave' | 'monogram'>('wave');
-  const [activeHeroPhoto, setActiveHeroPhoto] = useState<'audience' | 'stage'>('audience');
-
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenSponsorshipModal,
+  onNavigate,
+}) => {
   return (
-    <section id="hero" className="da-home-hero relative overflow-hidden text-[#EDE8E2]">
-      <div className="da-home-hero-grain" aria-hidden="true" />
-      <div className="da-home-hero-grid" aria-hidden="true" />
+    <section
+      id="hero"
+      className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 bg-[#EDE8E2] text-[#053765] editorial-grid-lines overflow-hidden"
+    >
+      {/* Subtle Paper Grain */}
+      <div className="absolute inset-0 archive-paper-grain pointer-events-none" />
 
-      <div className="da-home-hero-inner">
-        <div className="da-home-hero-copy">
-          <FadeIn delay={0.04} y={-10}>
-            <div className="da-home-kicker">
-              <span className="da-home-kicker-mark"><span /></span>
-              <span>KULLIYATU-L-MU’ALLIMIN AL-ISLAMIYAH</span>
-              <i />
-              <span>GONTOR · 1447 H</span>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.12}>
-            <p className="da-home-overline">PAGELARAN SENI AKBAR · KELAS 5 KMI</p>
-            <h1 className="da-home-title">
-              <span>Drama</span>
-              <span className="da-home-title-second">Arena <em>5102</em></span>
-            </h1>
-            <div className="da-home-title-rule"><span>✳</span></div>
-            <p className="da-home-manifesto">
-              Sadar dalam Perjuangan,
-              <em> Utuh dalam Kebersamaan.</em>
-            </p>
-            <p className="da-home-description">
-              Sebuah panggung pengabdian, tempat gagasan menemukan bentuk dan kebersamaan menjelma karya.
-              Persembahan 648 santri kelas 5 KMI Pondok Modern Darussalam Gontor.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.22}>
-            <div className="da-home-actions">
-              <button type="button" onClick={() => onNavigate('ide-pokok')} className="da-home-primary">
-                Jelajahi kisah kami <ArrowRight size={17} />
-              </button>
-              <button type="button" onClick={onOpenSponsorshipModal} className="da-home-secondary">
-                Kemitraan <span>↗</span>
-              </button>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.3}>
-            <div className="da-home-meta">
-              <div><Calendar size={15} /><span>KAMIS, 07 MEI 2026</span></div>
-              <i />
-              <div><MapPin size={15} /><span>PONOROGO, INDONESIA</span></div>
-            </div>
-          </FadeIn>
-        </div>
-
-        <FadeIn delay={0.18} y={18} className="da-home-visual-wrap">
-          <div
-            className="da-home-visual da-home-visual-interactive"
-            onPointerMove={(event) => {
-              if (event.pointerType === 'touch') return;
-              const bounds = event.currentTarget.getBoundingClientRect();
-              const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-              const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-              event.currentTarget.style.setProperty('--hero-tilt-x', `${(-y * 3).toFixed(2)}deg`);
-              event.currentTarget.style.setProperty('--hero-tilt-y', `${(x * 4).toFixed(2)}deg`);
-              event.currentTarget.style.setProperty('--hero-glow-x', `${((x + 0.5) * 100).toFixed(1)}%`);
-              event.currentTarget.style.setProperty('--hero-glow-y', `${((y + 0.5) * 100).toFixed(1)}%`);
-            }}
-            onPointerLeave={(event) => {
-              event.currentTarget.style.setProperty('--hero-tilt-x', '0deg');
-              event.currentTarget.style.setProperty('--hero-tilt-y', '0deg');
-              event.currentTarget.style.setProperty('--hero-glow-x', '50%');
-              event.currentTarget.style.setProperty('--hero-glow-y', '50%');
-            }}
-          >
-            <img
-              key={activeHeroPhoto}
-              className="da-home-visual-image"
-              src={importImage(activeHeroPhoto === 'audience' ? 'photo 2.png' : 'photo 1.png')}
-              alt={activeHeroPhoto === 'audience' ? 'Suasana penonton dan kebersamaan di area pagelaran Drama Arena' : 'Panggung utama Drama Arena dengan tata cahaya dan dekorasi pertunjukan'}
-              fetchPriority="high"
-              decoding="async"
-            />
-            <div className="da-home-visual-shade" />
-            <div className="da-home-visual-frame" aria-hidden="true" />
-            <div className="da-home-visual-topline">
-              <span>DA / 5102</span>
-              <span>AN ARCHIVE OF TOGETHERNESS</span>
-            </div>
-
-            <div id="hero-emblem-display" className="da-home-emblem" aria-live="polite">
-              <div className="da-home-emblem-glow" />
-              <img
-                key={activeHeroTab}
-                src={importImage(activeHeroTab === 'wave' ? 'logo-da-wave-transparent.png' : 'logo-da-monogram-transparent.png')}
-                alt={activeHeroTab === 'wave' ? 'Lambang ombak resmi Drama Arena 5102' : 'Monogram DA resmi Drama Arena 5102'}
-              />
-              <div className="da-home-emblem-seal">
-                <img src={importImage('wax-seal-gold.png')} alt="" />
-              </div>
-            </div>
-
-            <div className="da-home-visual-caption">
-              <div>
-                <span>{activeHeroPhoto === 'audience' ? 'THE PEOPLE BEHIND THE STAGE' : 'THE MAIN PERFORMANCE STAGE'}</span>
-                <strong>{activeHeroPhoto === 'audience' ? 'A Thousand Stories, One Stage' : 'Where Every Story Comes Alive'}</strong>
-              </div>
-              <div className="da-home-photo-switch" role="group" aria-label="Pilih foto utama">
-                <button type="button" aria-pressed={activeHeroPhoto === 'audience'} onClick={() => setActiveHeroPhoto('audience')}>01 · AUDIENCE</button>
-                <button type="button" aria-pressed={activeHeroPhoto === 'stage'} onClick={() => setActiveHeroPhoto('stage')}>02 · STAGE</button>
-              </div>
-            </div>
-            <div className="da-home-emblem-caption">
-              <span>OFFICIAL EMBLEM</span>
-              <strong>{activeHeroTab === 'wave' ? 'THE GREAT WAVE' : 'INTERLOCKING MONOGRAM'}</strong>
-              <div className="da-home-emblem-switch" role="group" aria-label="Pilih variasi lambang resmi">
-                <button type="button" aria-controls="hero-emblem-display" aria-pressed={activeHeroTab === 'wave'} onClick={() => setActiveHeroTab('wave')}>01</button>
-                <button type="button" aria-controls="hero-emblem-display" aria-pressed={activeHeroTab === 'monogram'} onClick={() => setActiveHeroTab('monogram')}>02</button>
-              </div>
-            </div>
-            <div className="da-home-visual-index">FIG. 01 <span>IDENTITAS VISUAL</span></div>
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Top Archival Metadata Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 sm:mb-14 border-b border-[#053765]/15"
+        >
+          <ArchiveLabel folio="ARSIP 01" text={ARCHIVE_META.subtitle} tone="navy" />
+          <div className="flex items-center gap-3 font-cormorant-sc text-xs tracking-[0.22em] uppercase text-[#026f7a] font-bold">
+            <span>{ARCHIVE_META.academicYear}</span>
+            <span className="text-[#B58A3C]">✦</span>
+            <span>{ARCHIVE_META.estLabel}</span>
           </div>
-        </FadeIn>
+        </motion.div>
+
+        {/* Asymmetric Editorial Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Editorial Column (7 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08 }}
+            className="lg:col-span-7 text-left"
+          >
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded bg-[#026f7a]/10 border border-[#026f7a]/30 text-[#026f7a] font-cormorant-sc text-xs tracking-[0.24em] uppercase font-bold mb-5">
+              <span>THE ARCHIVE OF STRUGGLE</span>
+              <span className="text-[#B58A3C]">·</span>
+              <span>TEMA {ARCHIVE_META.themeWord}</span>
+            </div>
+
+            <h1 className="font-mileast text-5xl sm:text-7xl xl:text-[84px] font-bold text-[#053765] leading-[0.95] tracking-tight">
+              Drama Arena{' '}
+              <span className="block sm:inline gold-text italic">5102</span>
+            </h1>
+
+            <p className="mt-5 font-mileast italic text-2xl sm:text-3xl text-[#026f7a] leading-snug max-w-2xl">
+              “{ARCHIVE_META.idePokok}”
+            </p>
+
+            <p className="mt-5 font-alverata text-base sm:text-lg text-[#053765]/80 leading-relaxed max-w-xl">
+              {ARCHIVE_META.institution}. Sebuah catatan arsip sejarah tentang kesadaran, pengorbanan, keutuhan ukhuwah, dan persembahan seni bermutu tinggi.
+            </p>
+
+            {/* Primary & Secondary Actions */}
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('philosophy')}
+                className="group inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-lg bg-[#053765] text-[#EDE8E2] border border-[#B58A3C] font-cormorant-sc text-xs sm:text-sm tracking-[0.2em] uppercase font-bold hover:bg-[#026f7a] transition-colors cursor-pointer shadow-md"
+              >
+                <BookOpen className="w-4 h-4 text-[#B58A3C]" />
+                <span>Telusuri Arsip Falsafah</span>
+                <ArrowRight className="w-4 h-4 text-[#B58A3C] transition-transform group-hover:translate-x-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenSponsorshipModal}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#FAF8F5] text-[#053765] border border-[#053765]/30 hover:border-[#B58A3C] font-cormorant-sc text-xs sm:text-sm tracking-[0.2em] uppercase font-bold transition-colors cursor-pointer"
+              >
+                <span>Kemitraan & Apresiasi</span>
+              </button>
+            </div>
+
+            {/* Verified Archival Facts Row (No unconfirmed dates or claims) */}
+            <div className="mt-10 pt-6 border-t border-[#053765]/15 grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">5102</div>
+                <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
+                  Identitas Angkatan
+                </div>
+              </div>
+              <div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">SADAR</div>
+                <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
+                  Tema Utama
+                </div>
+              </div>
+              <div>
+                <div className="font-mileast text-2xl sm:text-3xl font-bold text-[#053765]">Est. 2027</div>
+                <div className="font-cormorant-sc text-[10px] tracking-[0.2em] uppercase text-[#026f7a] font-bold mt-0.5">
+                  Tahun Perhelatan
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Layered Archival Exhibition (5 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.16 }}
+            className="lg:col-span-5 relative"
+          >
+            {/* Primary Key Visual Envelope Stamp */}
+            <StampFrame postmarkText="KMI PMDG · 5102" stampBg="#EDE8E2" className="max-w-md mx-auto">
+              <div className="relative bg-[#053765] rounded p-5 sm:p-6 text-[#EDE8E2] overflow-hidden">
+                <div className="flex items-center justify-between text-[10px] font-cormorant-sc tracking-[0.22em] uppercase text-[#B58A3C] font-bold mb-3">
+                  <span>OFFICIAL KEY VISUAL</span>
+                  <span>DA · 5102</span>
+                </div>
+
+                <div className="relative aspect-[4/3] rounded overflow-hidden bg-[#032342] border border-[#B58A3C]/35 flex items-center justify-center p-2">
+                  <img
+                    src={importImage('key-visual-envelope.png')}
+                    alt="Key Visual Amplop dan Segel Emas Drama Arena 5102"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+
+                <HeritageDivider tone="dark" className="my-4" />
+
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={importImage('logo-da-wave-transparent.png')}
+                      alt="Logo Ombak Drama Arena"
+                      className="h-11 w-auto object-contain"
+                    />
+                    <img
+                      src={importImage('logo-da-monogram-transparent.png')}
+                      alt="Monogram DA 5102"
+                      className="h-10 w-auto object-contain opacity-90"
+                    />
+                  </div>
+                  <WaxSeal variant="gold" size="sm" />
+                </div>
+              </div>
+            </StampFrame>
+          </motion.div>
+        </div>
       </div>
 
-      <div className="da-home-bottom">
-        <div className="da-home-bottom-note"><Sparkles size={14} /><span>648 SANTRI · SATU PANGGUNG · SATU PERJUANGAN</span></div>
-        <button type="button" onClick={() => onNavigate('ide-pokok')} className="da-home-scroll">
-          <span>SCROLL TO EXPLORE</span><ArrowRight size={17} />
-        </button>
-        <span className="da-home-edition">PONDOK MODERN DARUSSALAM GONTOR <b>—</b> 2026</span>
-      </div>
+      {/* Bottom Arabesque Border Accent */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-3 bg-repeat-x opacity-45 pointer-events-none"
+        style={{ backgroundImage: `url("${importImage('ornament-arabesque-strip.png')}")`, backgroundSize: 'auto 12px' }}
+      />
     </section>
   );
 };
-
 export default HeroSection;

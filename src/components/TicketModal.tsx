@@ -1,65 +1,122 @@
-import React, { useEffect, useState } from 'react';
-import { X, Check, Copy, CheckCheck, MessageCircle, ArrowUpRight, Handshake, ShieldCheck } from 'lucide-react';
-import { SponsorTier } from '../types';
+import React, { useState } from 'react';
+import { X, Check, Copy, CheckCheck, MessageCircle } from 'lucide-react';
+import { ARCHIVE_META, SPONSOR_TIERS } from '../data/archiveData';
+import { HeritageDivider } from './archive';
 
-interface TicketModalProps { isOpen: boolean; onClose: () => void; }
-const sponsorTiers: SponsorTier[] = [
- { tier:'BRONZE', pct:'10%', amount:'Rp 50.010.700', perks:['Logo ukuran kecil di media cetak & digital','Logo ukuran kecil di kaos panitia Drama Arena','Logo ukuran kecil di salah satu souvenir pilihan','Sertifikat kemitraan resmi & piagam apresiasi'] },
- { tier:'SILVER', pct:'30%', amount:'Rp 150.032.100', perks:['Logo ukuran sedang di seluruh media cetak','Logo di gantungan kunci dan event gate (gapura)','Logo ukuran sedang di kaos, jaket, & videotron','VIP Seat saat malam puncak pementasan'] },
- { tier:'GOLD', pct:'50%', amount:'Rp 250.053.500', popular:true, badge:'UTAMA / EKSKLUSIF', perks:['Logo ukuran besar di seluruh media publikasi','Logo di merchandise (gantungan kunci, kaos, topi, jaket)','Tayangan video iklan profil perusahaan sebelum acara','Eksposur status medsos setiap hari & booth eksklusif'] },
- { tier:'SPONSOR PRIBADI', pct:'Sukarela', amount:'Nominal Bebas & Ikhlas', perks:['Dana bantuan sukarela lillahi ta’ala','Dukungan sarana maupun dana tanpa batasan','Doa bersama dari ribuan santri & asatidz PMDG','Laporan pertanggungjawaban kegiatan resmi'] }
-];
-const bankAcc='0070-01-000315-56-7';
-const contactNumber='6281398507876';
+interface TicketModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
 
-export const TicketModal: React.FC<TicketModalProps> = ({isOpen,onClose}) => {
- const [selectedTier,setSelectedTier]=useState('GOLD');
- const [copied,setCopied]=useState(false);
- useEffect(()=>{
-  if(!isOpen)return;
-  const previous=document.body.style.overflow;
-  document.body.style.overflow='hidden';
-  const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')onClose();};
-  window.addEventListener('keydown',onKey);
-  return ()=>{document.body.style.overflow=previous;window.removeEventListener('keydown',onKey);};
- },[isOpen,onClose]);
- if(!isOpen)return null;
- const copyBank=async()=>{try{await navigator.clipboard.writeText(bankAcc.replace(/-/g,''));setCopied(true);window.setTimeout(()=>setCopied(false),2200);}catch{setCopied(false);}};
- const contact=(tier=selectedTier)=>{
-  const message=encodeURIComponent(`Assalamu'alaikum Panitia Drama Arena 5102, saya berminat menjalin kemitraan paket ${tier}. Mohon informasi tindak lanjut kerja sama.`);
-  window.open(`https://wa.me/${contactNumber}?text=${message}`,'_blank','noopener,noreferrer');
- };
- const selected=sponsorTiers.find(t=>t.tier===selectedTier)||sponsorTiers[2];
- return <div className="da-sponsor-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-  <section className="da-sponsor-modal" role="dialog" aria-modal="true" aria-labelledby="da-sponsor-title">
-   <button type="button" className="da-sponsor-close" onClick={onClose} aria-label="Tutup proposal"><X size={19}/></button>
-   <div className="da-sponsor-topline"><span>DRAMA ARENA 5102</span><span>PARTNERSHIP DOSSIER / 01</span></div>
-   <header className="da-sponsor-heading">
-    <div className="da-sponsor-seal"><Handshake size={24}/></div>
-    <span className="da-sponsor-eyebrow">KEMITRAAN & SPONSORSHIP RESMI</span>
-    <h2 id="da-sponsor-title">Menjadi bagian<br/><em>dari sebuah panggung.</em></h2>
-    <p>Ruang kolaborasi untuk mendukung perhelatan seni akbar siswa kelas 5 KMI Pondok Modern Darussalam Gontor.</p>
-    <div className="da-sponsor-budget"><span>RENCANA ANGGARAN PENYELENGGARAAN</span><strong>Rp 500.107.000</strong></div>
-   </header>
-   <div className="da-sponsor-section-head"><div><span>01 / PILIH BENTUK KEMITRAAN</span><h3>Partnership opportunities</h3></div><p>Pilih paket untuk melihat rincian kontribusi dan bentuk apresiasi yang tercantum.</p></div>
-   <div className="da-sponsor-tier-grid">{sponsorTiers.map((tier,i)=>{
-    const active=selectedTier===tier.tier;
-    return <button type="button" key={tier.tier} aria-pressed={active} onClick={()=>setSelectedTier(tier.tier)} className={`da-sponsor-tier ${tier.popular?'is-featured':''} ${active?'is-selected':''}`}>
-     <span className="da-sponsor-tier-index">0{i+1}</span>{tier.badge&&<span className="da-sponsor-tier-badge">{tier.badge}</span>}
-     <span className="da-sponsor-tier-name">{tier.tier}</span><strong className="da-sponsor-tier-pct">{tier.pct}</strong>
-     <span className="da-sponsor-tier-amount">{tier.amount}</span><span className="da-sponsor-tier-select">{active?'PAKET DIPILIH':'PILIH PAKET'} <ArrowUpRight size={13}/></span>
-    </button>;
-   })}</div>
-   <div className="da-sponsor-detail">
-    <div className="da-sponsor-detail-head"><div><span>RINCIAN PAKET TERPILIH</span><h3>{selected.tier}</h3></div><strong>{selected.amount}</strong></div>
-    <ul>{selected.perks?.map(perk=><li key={perk}><Check size={15}/><span>{perk}</span></li>)}</ul>
-    <button type="button" className="da-sponsor-contact" onClick={()=>contact(selected.tier)}><MessageCircle size={17}/> Diskusikan paket ini melalui WhatsApp <ArrowUpRight size={16}/></button>
-   </div>
-   <div className="da-sponsor-bank"><div className="da-sponsor-bank-copy"><span>02 / REKENING RESMI SPONSORSHIP</span><h3>Bank BRI</h3><strong>{bankAcc}</strong><p>a.n. <b>Panitia Drama Arena 5102 PMDG</b><br/>Kampus Pusat Ponorogo, Jawa Timur 63472</p></div>
-    <button type="button" className="da-sponsor-copy" onClick={copyBank}>{copied?<CheckCheck size={15}/>:<Copy size={15}/>} {copied?'TERSALIN':'SALIN NOMOR'}</button>
-   </div>
-   <footer className="da-sponsor-footer"><div><ShieldCheck size={16}/><span>Konfirmasi dan informasi kerja sama melalui panitia resmi.</span></div><button type="button" onClick={()=>contact('Sponsorship')}><MessageCircle size={15}/> Hubungi panitia</button></footer>
-  </section>
- </div>;
+export const TicketModal: React.FC<TicketModalProps> = ({ isOpen, onClose }) => {
+  const [copied, setCopied] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(ARCHIVE_META.secretariat.bankAccount.replace(/-/g, ''));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleWhatsApp = (tierName = 'Sponsorship') => {
+    const text = encodeURIComponent(
+      `Assalamu'alaikum Panitia Drama Arena 5102, saya berminat menjalin kemitraan paket ${tierName}. Mohon informasi tindak lanjut kerja sama.`
+    );
+    window.open(`https://wa.me/${ARCHIVE_META.secretariat.whatsapp}?text=${text}`, '_blank');
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Proposal Kemitraan Drama Arena 5102"
+    >
+      <div
+        className="fixed inset-0 bg-[#02182E]/85 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      <div className="relative w-full max-w-4xl my-auto rounded-xl overflow-hidden z-10 bg-[#FAF8F5] text-[#053765] border-2 border-[#B58A3C] shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-4 right-4 p-2 rounded-full bg-[#EDE8E2] text-[#053765] hover:bg-[#053765] hover:text-[#EDE8E2] transition-colors cursor-pointer"
+          aria-label="Tutup modal kemitraan"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <div className="text-center mb-6">
+          <span className="font-cormorant-sc text-xs tracking-[0.24em] uppercase text-[#026f7a] font-bold">
+            KEMITRAAN &amp; SPONSORSHIP RESMI
+          </span>
+          <h2 className="font-mileast text-3xl sm:text-4xl font-bold text-[#053765] mt-1">
+            Paket Kontribusi Drama Arena 5102
+          </h2>
+          <HeritageDivider />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          {SPONSOR_TIERS.map((tier) => (
+            <div
+              key={tier.tier}
+              className={`rounded-xl p-5 border flex flex-col justify-between ${
+                tier.popular
+                  ? 'bg-[#053765] text-[#EDE8E2] border-[#B58A3C]'
+                  : 'bg-[#EDE8E2]/65 text-[#053765] border-[#053765]/20'
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-cormorant-sc text-xs tracking-[0.2em] uppercase font-bold text-[#B58A3C]">
+                    {tier.tier}
+                  </span>
+                  <span className="font-cormorant-sc text-xs font-bold">{tier.pct}</span>
+                </div>
+                <div className="font-mileast text-xl font-bold mb-3">{tier.amount}</div>
+                <ul className="space-y-1.5 mb-4">
+                  {(tier.perks ?? []).map((p) => (
+                    <li key={p} className="flex items-start gap-2 font-alverata text-xs opacity-90">
+                      <Check className="w-3.5 h-3.5 text-[#B58A3C] flex-shrink-0 mt-0.5" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleWhatsApp(tier.tier)}
+                className="w-full py-2 rounded-lg bg-[#B58A3C] text-[#053765] font-cormorant-sc text-xs tracking-[0.18em] uppercase font-bold hover:bg-[#D4AC5E] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Hubungi via WhatsApp</span>
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#EDE8E2] border border-[#B58A3C]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="font-cormorant-sc text-xs tracking-wider uppercase font-bold text-[#053765]">
+              {ARCHIVE_META.secretariat.bankName}: {ARCHIVE_META.secretariat.bankAccount}
+            </div>
+            <div className="font-alverata text-xs text-[#053765]/75">
+              a.n. {ARCHIVE_META.secretariat.bankHolder} · {ARCHIVE_META.secretariat.contactPerson}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#053765] text-[#EDE8E2] font-cormorant-sc text-xs tracking-wider uppercase font-bold cursor-pointer self-start sm:self-center"
+          >
+            {copied ? <CheckCheck className="w-4 h-4 text-[#B58A3C]" /> : <Copy className="w-4 h-4 text-[#B58A3C]" />}
+            <span>{copied ? 'Nomor Tersalin' : 'Salin Rekening'}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 };
 export default TicketModal;

@@ -1,35 +1,28 @@
-/* src/design/tokens.css */
+/* src/design/tokens.css
+ * Official Palette — Final Main Concept Drama Arena 5102
+ * Note: Overrides legacy palette variants in design.md / first_prompt.txt
+ */
 :root {
-  /* Brand Colors from Brand Guideline DA 5102 */
-  --color-navy: #192E41;
-  --color-navy-dark: #101D2A;
-  --color-navy-light: #24415C;
-  
-  --color-teal: #325956;
-  --color-teal-dark: #223C3A;
-  --color-teal-light: #447773;
+  --color-navy: #053765;
+  --color-navy-dark: #032342;
+  --color-navy-deep: #02182E;
+  --color-navy-light: #0A4E8C;
+
+  --color-teal: #026f7a;
+  --color-teal-dark: #014F57;
+  --color-teal-light: #048C9A;
 
   --color-bone: #EDE8E2;
-  --color-bone-dark: #DDD7CE;
-  --color-bone-light: #F7F5F0;
+  --color-bone-dark: #DFD8CF;
+  --color-bone-light: #F6F3EE;
+  --color-bone-pure: #FAF8F5;
 
   --color-gold: #B58A3C;
-  --color-gold-light: #D4A853;
-  --color-gold-pale: #F3E1B8;
+  --color-gold-dark: #8C6828;
+  --color-gold-light: #D4AC5E;
+  --color-gold-pale: #F3E3C2;
 
-  /* Gradients */
-  --gradient-gold: linear-gradient(135deg, #8E6B28 0%, #B58A3C 45%, #D4A853 75%, #F3E1B8 100%);
-  --gradient-navy: linear-gradient(135deg, #101D2A 0%, #192E41 60%, #24415C 100%);
-  --gradient-teal: linear-gradient(135deg, #1D3533 0%, #325956 60%, #447773 100%);
+  --gradient-gold: linear-gradient(135deg, #8C6828 0%, #B58A3C 45%, #D4AC5E 75%, #F3E3C2 100%);
+  --gradient-navy: linear-gradient(135deg, #02182E 0%, #053765 60%, #0A4E8C 100%);
+  --gradient-teal: linear-gradient(135deg, #014F57 0%, #026f7a 60%, #048C9A 100%);
 }
-
-/* Utility classes */
-.bg-navy { background-color: var(--color-navy); }
-.bg-teal { background-color: var(--color-teal); }
-.bg-gold { background-color: var(--color-gold); }
-.bg-bone { background-color: var(--color-bone); }
-
-.text-navy { color: var(--color-navy); }
-.text-teal { color: var(--color-teal); }
-.text-gold { color: var(--color-gold); }
-.text-bone { color: var(--color-bone); }

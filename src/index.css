@@ -1,35 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+SC:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 @import "./design/tokens.css";
 
-:root {
-  /* Official Brand Palette from DA 5102 Brand Guidelines */
-  --color-navy: #192E41;
-  --color-navy-dark: #101D2A;
-  --color-navy-light: #24415C;
-
-  --color-teal: #325956;
-  --color-teal-dark: #223C3A;
-  --color-teal-light: #447773;
-
-  --color-bone: #EDE8E2;
-  --color-bone-dark: #DDD7CE;
-  --color-bone-light: #F7F5F0;
-
-  --color-gold: #B58A3C;
-  --color-gold-light: #D4A853;
-  --color-gold-pale: #F3E1B8;
-  --color-gold-dark: #8E6B28;
-}
-
 @font-face {
   font-family: 'Mileast';
-  src: url('../Mileast.otf') format('opentype'),
-       url('./fonts/Mileast.otf') format('opentype'),
-       url('/Mileast.otf') format('opentype');
+  src: url('/Mileast.otf') format('opentype');
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -37,18 +15,15 @@
 
 @font-face {
   font-family: 'Alverata';
-  src: url('../fonnts.com-Alverata-Lt-.otf') format('opentype'),
-       url('./fonts/fonnts.com-Alverata-Lt-.otf') format('opentype'),
-       url('/fonnts.com-Alverata-Lt-.otf') format('opentype');
-  font-weight: 300 400;
+  src: url('/fonnts.com-Alverata-Lt-.otf') format('opentype');
+  font-weight: 300 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Alverata Lt';
-  src: url('../fonnts.com-Alverata-Lt-.otf') format('opentype'),
-       url('/fonnts.com-Alverata-Lt-.otf') format('opentype');
+  src: url('/fonnts.com-Alverata-Lt-.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -56,779 +31,127 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
-html, body, #root, .main-wrapper {
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
   background-color: var(--color-bone);
   color: var(--color-navy);
   font-family: 'Alverata', 'Cormorant Garamond', Georgia, serif;
   min-height: 100vh;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-.main-wrapper {
   overflow-x: clip;
 }
 
-/* Subtle archival paper grain */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
+/* Subtle archival parchment grain overlay */
+.archive-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23grain)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Subtle watermark */
-body::after {
-  content: '';
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 600px;
-  height: 600px;
-  transform: translate(-50%, -50%);
-  background-image: url('../aset/logo-da-wave-transparent.png');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  opacity: 0.018;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Typography classes */
+/* Editorial Gold Metallic Text */
 .gold-text {
-  background: linear-gradient(135deg, #8E6B28 0%, #B58A3C 45%, #E2BE76 75%, #8E6B28 100%);
+  background: linear-gradient(135deg, #8C6828 0%, #B58A3C 42%, #E5C989 65%, #B58A3C 82%, #8C6828 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.navy-text {
-  color: var(--color-navy);
-}
-
-.teal-text {
-  color: var(--color-teal);
-}
-
-/* ─────────────────────────────────────────────────
-   Professional Editorial Aesthetics (Anti AI Slop)
-   ───────────────────────────────────────────────── */
-
-/* Hairline rule */
-.editorial-rule {
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(181, 138, 60, 0.45) 20%, rgba(181, 138, 60, 0.45) 80%, transparent);
-  border: none;
-}
-
-/* Fine double line border */
-.editorial-border-double {
-  border-top: 1px solid rgba(181, 138, 60, 0.35);
-  border-bottom: 1px solid rgba(181, 138, 60, 0.35);
-}
-
-/* Archival Metadata Label */
-.archival-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'Cormorant SC', serif;
-  font-size: 11px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--color-gold);
-}
-
-/* Editorial Dossier Card */
-.editorial-card {
-  background: #FAF8F5;
-  border: 1px solid rgba(25, 46, 65, 0.12);
-  box-shadow: 0 4px 20px rgba(25, 46, 65, 0.04);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorial-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(25, 46, 65, 0.08);
-}
-
-/* Folder Tab Navigation (Ref: 01. Main Concept) */
-.folder-tabs-bar {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  border-bottom: 1.5px solid rgba(181, 138, 60, 0.5);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.folder-tabs-bar::-webkit-scrollbar {
-  display: none;
-}
-
-.folder-tab {
-  padding: 8px 18px 7px;
-  font-family: 'Cormorant SC', serif;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 600;
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
-  background: rgba(237, 232, 226, 0.7);
-  border: 1px solid rgba(181, 138, 60, 0.35);
-  border-bottom: none;
-  color: var(--color-navy);
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.folder-tab:hover {
-  background: rgba(181, 138, 60, 0.12);
-  color: var(--color-gold-dark);
-}
-
-.folder-tab.active {
-  background: #FAF8F5;
-  border-color: rgba(181, 138, 60, 0.6);
-  border-top: 2px solid var(--color-gold);
-  color: var(--color-navy);
-  font-weight: 700;
-  box-shadow: 0 -3px 10px rgba(25, 46, 65, 0.05);
+/* Vintage Postal Stamp Perforated Border */
+.stamp-perforated {
   position: relative;
-  top: 1px;
+  background: radial-gradient(circle at 0 50%, transparent 5px, currentColor 5.5px) left center / 100% 16px repeat-y;
 }
 
-/* Vintage Perforated Ticket Stub (Ref. 04. Moto) */
-.ticket-stub {
+.stamp-frame-edge {
   position: relative;
-  background: #FAF8F5;
-  border: 1px solid rgba(181, 138, 60, 0.35);
-  box-shadow: 0 8px 24px rgba(25, 46, 65, 0.08);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  box-shadow:
+    0 12px 32px -8px rgba(5, 55, 101, 0.16),
+    0 2px 6px rgba(5, 55, 101, 0.08);
 }
 
-.ticket-stub:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-gold);
-  box-shadow: 0 16px 36px rgba(25, 46, 65, 0.14);
-}
-
-/* Semi-circular ticket notches on left & right perforation */
-.ticket-notch {
-  position: absolute;
-  top: 68%;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--color-navy);
-  border: 1px solid rgba(181, 138, 60, 0.4);
-  z-index: 5;
-}
-.ticket-notch-l {
-  left: -9px;
-  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
-}
-.ticket-notch-r {
-  right: -9px;
-  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
-}
-
-/* Luxury Museum Exhibition Placard */
-.museum-placard {
-  background: #FAF8F5;
-  border: 1px solid rgba(181, 138, 60, 0.3);
-  position: relative;
-  box-shadow: 0 10px 30px rgba(25, 46, 65, 0.06);
-}
-
-.museum-placard::before {
+.stamp-frame-edge::after {
   content: '';
   position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(181, 138, 60, 0.18);
+  inset: -6px;
   pointer-events: none;
+  background:
+    radial-gradient(circle, var(--stamp-bg, #EDE8E2) 48%, transparent 50%) top left / 14px 14px repeat-x,
+    radial-gradient(circle, var(--stamp-bg, #EDE8E2) 48%, transparent 50%) bottom left / 14px 14px repeat-x,
+    radial-gradient(circle, var(--stamp-bg, #EDE8E2) 48%, transparent 50%) top left / 14px 14px repeat-y,
+    radial-gradient(circle, var(--stamp-bg, #EDE8E2) 48%, transparent 50%) top right / 14px 14px repeat-y;
 }
 
-/* Archival Registration Corners */
-.has-registration-marks {
+/* Perforated Ticket Stub Notches */
+.ticket-stub-notches {
   position: relative;
 }
+
+.ticket-stub-notches::before,
+.ticket-stub-notches::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--notch-bg, #EDE8E2);
+  transform: translateY(-50%);
+  z-index: 10;
+  border: 1px solid rgba(181, 138, 60, 0.35);
+}
+
+.ticket-stub-notches::before {
+  left: -12px;
+}
+
+.ticket-stub-notches::after {
+  right: -12px;
+}
+
+/* Architectural Editorial Grid Lines */
+.editorial-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(5, 55, 101, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 55, 101, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Editorial Registration Marks */
 .reg-mark {
   position: absolute;
-  width: 8px;
-  height: 8px;
-  border-color: var(--color-gold);
-  opacity: 0.65;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(181, 138, 60, 0.55);
   pointer-events: none;
 }
-.reg-tl { top: 6px; left: 6px; border-top: 1.5px solid; border-left: 1.5px solid; }
-.reg-tr { top: 6px; right: 6px; border-top: 1.5px solid; border-right: 1.5px solid; }
-.reg-bl { bottom: 6px; left: 6px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
-.reg-br { bottom: 6px; right: 6px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+.reg-tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.reg-tr { top: 10px; right: 10px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.reg-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.reg-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
 
-/* Subtle Gold Foil Gleam Effect */
-.gold-foil-border {
-  border: 1px solid transparent;
-  background-image: linear-gradient(#FAF8F5, #FAF8F5), linear-gradient(135deg, #B58A3C, #F3E1B8, #8E6B28, #D4A853);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-}
-
-.gold-foil-border-dark {
-  border: 1px solid transparent;
-  background-image: linear-gradient(#101D2A, #101D2A), linear-gradient(135deg, #B58A3C, #F3E1B8, #8E6B28, #D4A853);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-}
-
-/* Arabesque Border Strip */
-.arabesque-ribbon {
-  height: 20px;
-  width: 100%;
-  background-image: url('../aset/ornament-arabesque-strip.png');
-  background-repeat: repeat-x;
-  background-size: auto 20px;
-  opacity: 0.8;
-}
-
-/* Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-bone);
+  background: #EDE8E2;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
+  background: rgba(5, 55, 101, 0.35);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-navy);
+  background: #B58A3C;
 }
 
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes marquee-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes marquee-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.99); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.float-anim {
-  animation: float 4.5s ease-in-out infinite;
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.25s ease-out forwards;
-}
-
-.marquee-left {
-  animation: marquee-left 32s linear infinite;
-}
-
-.marquee-right {
-  animation: marquee-right 28s linear infinite;
-}
-
-/* ─────────────────────────────────────────────────
-   OGSOreg-Inspired Modern Glass & Platform Styles
-   ───────────────────────────────────────────────── */
-.glass-panel-dark {
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  background: rgba(16, 29, 42, 0.85);
-  border: 1px solid rgba(181, 138, 60, 0.3);
-}
-
-.glass-panel-light {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(25, 46, 65, 0.08);
-}
-
-.hero-perspective-grid {
-  transform-origin: bottom;
-  background-image: linear-gradient(90deg, rgba(181, 138, 60, 0.15) 1px, transparent 1px),
-                    linear-gradient(rgba(181, 138, 60, 0.15) 1px, transparent 1px);
-  background-size: 50px 50px;
-  transform: perspective(600px) rotateX(65deg) translateY(-20px);
-  -webkit-mask-image: linear-gradient(transparent 20%, #000 100%);
-  mask-image: linear-gradient(transparent 20%, #000 100%);
-}
-
-.shimmer-sweep {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-sweep::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transform: translateX(-150%) skewX(-20deg);
-  animation: shimmer-sweep 3.5s infinite;
-}
-
-@keyframes shimmer-sweep {
-  0% { transform: translateX(-150%) skewX(-20deg); }
-  50%, 100% { transform: translateX(250%) skewX(-20deg); }
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(0.8deg); }
-}
-
-@keyframes float-reverse {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(-0.8deg); }
-}
-
-@keyframes orbit {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes orbit-reverse {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes spin-very-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
-
-.animate-float-reverse {
-  animation: float-reverse 9s ease-in-out infinite;
-}
-
-.animate-orbit {
-  animation: orbit 24s linear infinite;
-}
-
-.animate-orbit-reverse {
-  animation: orbit-reverse 30s linear infinite;
-}
-
-.animate-spin-very-slow {
-  animation: spin-very-slow 90s linear infinite;
-}
-
-/* ─────────────────────────────────────────────────
-   Aluro-Inspired Studio & Bento Layout Styles
-   (https://preview.webflow.com/preview/irsyadils-dandy-site)
-   ───────────────────────────────────────────────── */
-.aluro-bg-grid {
-  position: fixed;
-  inset: 0;
-  max-width: 1280px;
-  margin: 0 auto;
-  pointer-events: none;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 1.5rem;
-}
-
-.aluro-grid-line {
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(180deg, rgba(181, 138, 60, 0.08) 0%, rgba(181, 138, 60, 0.15) 50%, rgba(181, 138, 60, 0.08) 100%);
-}
-
-.aluro-watermark-text {
-  font-family: 'Instrument Serif', 'Mileast', Georgia, serif;
-  font-size: clamp(6rem, 16vw, 240px);
-  line-height: 0.85;
-  color: rgba(181, 138, 60, 0.04);
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-/* Aluro 3-Card Interactive Stack in Hero */
-.aluro-hero-stack {
-  position: relative;
-  width: 260px;
-  height: 340px;
-  margin: 0 auto;
-  perspective: 1000px;
-}
-
-@media (min-width: 640px) {
-  .aluro-hero-stack {
-    width: 300px;
-    height: 380px;
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-.aluro-stack-card {
-  position: absolute;
-  inset: 0;
-  border-radius: 1.5rem;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
-  will-change: transform;
-}
-
-.aluro-stack-card-1 {
-  transform: rotate(-6deg) translate(-16px, 6px);
-  z-index: 10;
-}
-
-.aluro-stack-card-2 {
-  transform: rotate(6deg) translate(16px, 10px);
-  z-index: 20;
-}
-
-.aluro-stack-card-3 {
-  transform: rotate(0deg) translate(0, 0);
-  z-index: 30;
-}
-
-.aluro-hero-stack:hover .aluro-stack-card-1 {
-  transform: rotate(-14deg) translate(-42px, -8px) scale(0.96);
-}
-
-.aluro-hero-stack:hover .aluro-stack-card-2 {
-  transform: rotate(14deg) translate(42px, 0px) scale(0.96);
-}
-
-.aluro-hero-stack:hover .aluro-stack-card-3 {
-  transform: rotate(0deg) translate(0, -14px) scale(1.04);
-  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5);
-}
-
-/* Aluro Bento Service Card with Watermark */
-.aluro-bento-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.75rem;
-  background: rgba(250, 248, 245, 0.95);
-  border: 1px solid rgba(181, 138, 60, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
-  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.aluro-bento-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(181, 138, 60, 0.8);
-  box-shadow: 0 20px 40px -15px rgba(25, 46, 65, 0.15);
-}
-
-.aluro-bento-watermark {
-  position: absolute;
-  right: -10px;
-  bottom: -20px;
-  font-family: 'Instrument Serif', 'Mileast', serif;
-  font-size: 8rem;
-  font-weight: 700;
-  line-height: 1;
-  color: rgba(181, 138, 60, 0.08);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* ─────────────────────────────────────────────────
-   Visual Richness & Micro-Animation Enhancements
-   ───────────────────────────────────────────────── */
-@keyframes radar-pulse {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.4); opacity: 0.2; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-
-.radar-pulse-ring {
-  animation: radar-pulse 3s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-}
-
-@keyframes holographic-shine {
-  0% { transform: translateX(-100%) rotate(45deg); }
-  30%, 100% { transform: translateX(200%) rotate(45deg); }
-}
-
-.shine-card-hover {
-  position: relative;
-  overflow: hidden;
-}
-
-.shine-card-hover::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    60deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.15) 50%,
-    transparent 65%
-  );
-  transform: translateX(-100%) rotate(45deg);
-  pointer-events: none;
-  z-index: 15;
-  transition: opacity 0.3s;
-  opacity: 0;
-}
-
-.shine-card-hover:hover::before {
-  opacity: 1;
-  animation: holographic-shine 1.8s ease-out;
-}
-
-/* Ticket Gold Foil Sheen */
-.ticket-hologram {
-  background: linear-gradient(
-    135deg,
-    #FAF8F5 0%,
-    #FFFDF9 45%,
-    #F3EBDD 50%,
-    #FAF8F5 55%,
-    #EDE8E2 100%
-  );
-  background-size: 200% 200%;
-  transition: background-position 0.6s ease;
-}
-
-.ticket-hologram:hover {
-  background-position: 100% 100%;
-}
-
-/* Floating badge breathing animation */
-@keyframes float-badge {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(1deg); }
-}
-
-.animate-float-badge {
-  animation: float-badge 4.5s ease-in-out infinite;
-}
-
-/* Glowing Border Pulse */
-@keyframes border-glow-pulse {
-  0%, 100% { border-color: rgba(181, 138, 60, 0.35); box-shadow: 0 0 15px rgba(181, 138, 60, 0.1); }
-  50% { border-color: rgba(212, 168, 83, 0.7); box-shadow: 0 0 25px rgba(181, 138, 60, 0.3); }
-}
-
-.card-glow-pulse {
-  animation: border-glow-pulse 4s ease-in-out infinite;
-}
-
-/* Interactive card tilt & scale */
-.interactive-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
-  will-change: transform;
-}
-
-.interactive-card:hover {
-  transform: translateY(-8px) scale(1.012);
-  box-shadow: 0 25px 50px -12px rgba(25, 46, 65, 0.25);
-  border-color: rgba(181, 138, 60, 0.85);
-}
-
-
-/* ═══════════════════════════════════════════════
-   PRELOADER / LOADING SCREEN (Webflow Studio Style)
-   ═══════════════════════════════════════════════ */
-.loading-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(ellipse at 50% 35%, #192E41 0%, #101D2A 60%, #070D13 100%);
-  opacity: 1;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.loading-screen--exit {
-  opacity: 0;
-  transform: scale(1.04);
-  pointer-events: none;
-}
-
-.loading-screen__noise {
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-
-.loading-screen__content {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 2rem;
-  max-width: 520px;
-}
-
-.loading-screen__supertitle {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.32em;
-  color: #D4AF37;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-  font-weight: 700;
-  opacity: 0.9;
-}
-
-.loading-screen__title {
-  font-family: 'Instrument Serif', 'Mileast', Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  line-height: 0.92;
-  margin-bottom: 14px;
-}
-
-.loading-screen__title-drama {
-  display: inline-block;
-  font-size: clamp(3rem, 9vw, 5.2rem);
-  color: #EDE8E2;
-  margin-right: 0.5rem;
-}
-
-.loading-screen__title-arena {
-  display: inline-block;
-  font-size: clamp(3rem, 9vw, 5.2rem);
-  background: linear-gradient(135deg, #F3E1B8 0%, #D4AF37 45%, #B58A3C 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.loading-screen__subtitle {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  color: rgba(237, 232, 226, 0.75);
-  margin-bottom: 24px;
-  max-width: 420px;
-  line-height: 1.5;
-}
-
-.loading-screen__bar-wrap {
-  width: 240px;
-  height: 4px;
-  background: rgba(237, 232, 226, 0.12);
-  border-radius: 9999px;
-  overflow: hidden;
-  margin-bottom: 12px;
-  border: 1px solid rgba(181, 138, 60, 0.3);
-}
-
-.loading-screen__bar-fill {
-  height: 100%;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #8E6B28, #D4AF37, #F3E1B8, #D4AF37);
-  background-size: 200% 100%;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
-  transition: width 0.15s ease-out;
-}
-
-.loading-screen__progress-text {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: #D4AF37;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-
-/* ═══════════════════════════════════════════════
-   ROTATING 3D LOGO & SUNBURST KEYFRAMES FOR PRELOADER
-   ═══════════════════════════════════════════════ */
-@keyframes spin-logo-smooth {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spin-logo-reverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes spin-3d-flip {
-  0% {
-    transform: perspective(600px) rotateY(0deg);
-  }
-  50% {
-    transform: perspective(600px) rotateY(180deg) scale(0.95);
-  }
-  100% {
-    transform: perspective(600px) rotateY(360deg);
-  }
-}
-
-@keyframes gold-halo-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 0.9;
-  }
-}
-
-.animate-spin-logo {
-  animation: spin-logo-smooth 10s linear infinite;
-}
-
-.animate-spin-logo-reverse {
-  animation: spin-logo-reverse 14s linear infinite;
-}
-
-.animate-spin-3d {
-  animation: spin-3d-flip 6s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
-.animate-gold-halo {
-  animation: gold-halo-pulse 3s ease-in-out infinite;
 }
